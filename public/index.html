@@ -625,17 +625,17 @@
   #catManager, #catManager * { box-sizing:border-box; }
 
   /* ---------- solid category colors on events, daily preview and the task drawer ---------- */
-  .fc-event { background:var(--evc, var(--evbg)) !important; border:1px solid color-mix(in srgb, var(--evc, var(--evline)) 82%, #000) !important; color:var(--evt, var(--ink)) !important; }
+  .fc-event { background:var(--evc, var(--evbg)) !important; background:oklch(from var(--evc) calc(l - .045) calc(c * 1.4) h) !important; border:1px solid color-mix(in srgb, var(--evc, var(--evline)) 78%, #000) !important; color:var(--evt, var(--ink)) !important; }
   .fc-event .fc-event-main, .fc-event.is-done .fc-event-main { color:var(--evt, var(--ink)) !important; }
   .fc-event .fc-ev-time { color:inherit; opacity:.85; }
   .fc-event.is-done { background:color-mix(in srgb, var(--evc, var(--evbg)) 42%, var(--card)) !important; background-image:none !important; }
   .fc-event.is-done .fc-event-main { color:var(--ink) !important; }
   .fc-event.is-done .fc-ev { filter:none; }
-  .dh-task { background:var(--c, var(--chip)); border:1px solid color-mix(in srgb, var(--c, var(--line)) 82%, #000); color:var(--t, var(--ink)); }
-  .dh-tasks:hover .dh-task { background:var(--c, var(--chip)); filter:brightness(.95); }
+  .dh-task { background:var(--c, var(--chip)); background:oklch(from var(--c) calc(l - .045) calc(c * 1.4) h); border:1px solid color-mix(in srgb, var(--c, var(--line)) 82%, #000); color:var(--t, var(--ink)); }
+  .dh-tasks:hover .dh-task { filter:brightness(.95); }
   .dh-check { accent-color:var(--t, var(--ink)); }
-  .dr-row { background:var(--c, var(--chip)); border:1px solid color-mix(in srgb, var(--c, var(--line)) 82%, #000); color:var(--t, var(--ink)); }
-  .dr-row:hover { background:var(--c, var(--chip)); filter:brightness(.96); }
+  .dr-row { background:var(--c, var(--chip)); background:oklch(from var(--c) calc(l - .045) calc(c * 1.4) h); border:1px solid color-mix(in srgb, var(--c, var(--line)) 82%, #000); color:var(--t, var(--ink)); }
+  .dr-row:hover { filter:brightness(.96); }
   .dr-row .dr-sub { color:inherit; opacity:.85; }
   .dr-row .dr-star { color:inherit; }
   .dr-row.done { background:color-mix(in srgb, var(--c, var(--chip)) 42%, var(--surface)); color:var(--ink); }
@@ -735,19 +735,19 @@
   html[data-theme="pro"] .dh-add:hover { text-decoration:underline; }
   html[data-theme="pro"] .dh-month { color:var(--muted); }
 
-  /* solid category colors, deepened for dark: the category hue at ~36% over near-black, light text */
-  html[data-theme="pro"] .fc-event { background:color-mix(in oklab, var(--evc, #3A404B) 36%, #12151A) !important; border:1px solid rgba(255,255,255,.08) !important; color:#F1F2F4 !important; }
-  html[data-theme="pro"] .fc-event .fc-event-main, html[data-theme="pro"] .fc-event.is-done .fc-event-main { color:#F1F2F4 !important; }
+  /* solid category colors: same richer pastels as Classic, dark ink (backgrounds come from the shared rules above) */
+  html[data-theme="pro"] .fc-event { border:1px solid color-mix(in srgb, var(--evc, #3A404B) 78%, #000) !important; color:var(--evt, #1F1F1F) !important; }
+  html[data-theme="pro"] .fc-event .fc-event-main { color:var(--evt, #1F1F1F) !important; } html[data-theme="pro"] .fc-event.is-done .fc-event-main { color:#F1F2F4 !important; }
   html[data-theme="pro"] .fc-event.is-done { background:color-mix(in oklab, var(--evc, #3A404B) 18%, #181B21) !important; background-image:none !important; }
-  html[data-theme="pro"] .fc-event .star-mark { color:#FFD56B; -webkit-text-stroke:0; }
+  html[data-theme="pro"] .fc-event .star-mark { color:inherit; -webkit-text-stroke:0; }
   html[data-theme="pro"] .fc-event.is-done .star-mark { color:#FFD56B; }
-  html[data-theme="pro"] .due-tag { border-color:rgba(255,255,255,.4); }
+  html[data-theme="pro"] .due-tag { border-color:currentColor; }
   html[data-theme="pro"] .fc-event.is-done .fc-event-main::after, html[data-theme="pro"] .dr-row.done::after { mix-blend-mode:normal; background:rgba(0,0,0,.25); }
-  html[data-theme="pro"] .dh-task { background:color-mix(in oklab, var(--c, #3A404B) 36%, #12151A); border:1px solid rgba(255,255,255,.08); color:#F1F2F4; }
-  html[data-theme="pro"] .dh-tasks:hover .dh-task { background:color-mix(in oklab, var(--c, #3A404B) 46%, #12151A); filter:none; }
+  html[data-theme="pro"] .dh-task { border:1px solid color-mix(in srgb, var(--c, #3A404B) 78%, #000); color:var(--t, #1F1F1F); }
+  html[data-theme="pro"] .dh-tasks:hover .dh-task { filter:brightness(.95); }
   html[data-theme="pro"] .dh-check { accent-color:var(--accent); }
-  html[data-theme="pro"] .dr-row { background:color-mix(in oklab, var(--c, #3A404B) 36%, #12151A); border:1px solid rgba(255,255,255,.08); color:#F1F2F4; }
-  html[data-theme="pro"] .dr-row:hover { background:color-mix(in oklab, var(--c, #3A404B) 46%, #12151A); filter:none; }
+  html[data-theme="pro"] .dr-row { border:1px solid color-mix(in srgb, var(--c, #3A404B) 78%, #000); color:var(--t, #1F1F1F); }
+  html[data-theme="pro"] .dr-row:hover { filter:brightness(.96); }
   html[data-theme="pro"] .dr-row.done { background:color-mix(in oklab, var(--c, #3A404B) 18%, #181B21); color:#F2F4F7; }
   html[data-theme="pro"] .dr-row input[type="checkbox"] { accent-color:var(--accent); }
 
