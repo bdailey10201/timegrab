@@ -725,10 +725,11 @@
   html[data-theme="pro"] .fc-dayGridMonth-view .fc-daygrid-body tr.week-hot td, html[data-theme="pro"] .fc-dayGridMonth-view .fc-daygrid-body tr.week-hot td:first-child, html[data-theme="pro"] .fc-dayGridMonth-view .fc-daygrid-body tr.week-hot td:last-child { background:rgba(90,169,255,.08) !important; }
 
   /* day headers: small weekday over a large date, today in a blue pill */
-  html[data-theme="pro"] .dh-top { flex-direction:column; align-items:flex-start; gap:3px; }
+  html[data-theme="pro"] .dh-top { display:inline-flex; flex-direction:column; align-items:center; gap:3px; }   /* date centered right under the weekday */
+  html[data-theme="pro"] .dh-top > div:first-child { text-align:center; }
   html[data-theme="pro"] .dh-dow { min-width:0; height:auto; font-size:.75rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
   html[data-theme="pro"] .dh-sub { display:none; }
-  html[data-theme="pro"] .dh-num { min-width:1.75rem; height:1.75rem; padding:0 .3rem; font-size:1.125rem; font-weight:600; letter-spacing:-.02em; font-family:var(--pro-sans); }
+  html[data-theme="pro"] .dh-num { box-sizing:border-box; width:1.9rem; height:1.9rem; min-width:0; padding:0; border-radius:50%; font-size:1.0625rem; font-weight:600; letter-spacing:0; font-variant-numeric:tabular-nums; font-family:var(--pro-sans); }   /* an even circle */
   html[data-theme="pro"] .dh.today .dh-dow { color:var(--accent); }
   html[data-theme="pro"] .dh.today .dh-num { background:var(--accent); color:var(--accent-ink); }
   html[data-theme="pro"] .dh-add { color:var(--accent); font-weight:600; text-decoration:none; }
@@ -848,7 +849,7 @@
       <form id="quickBar" class="qbar" autocomplete="off">
         <span class="qprompt" aria-hidden="true">&gt;</span>
         <input id="quickInput" type="text" spellcheck="false" aria-label="Quick add"
-               placeholder="Math quiz due Friday 5pm  /  Work shift Sat 9am to 5pm">
+               placeholder="... Math quiz due Friday 5pm  /  Work shift Sat 9am to 5pm">
         <button id="quickGo" type="submit" class="btn btn-primary qgo">Add</button>
       </form>
       <div id="quickPrev" class="qprev" aria-live="polite"></div>
@@ -1858,6 +1859,12 @@ function applyTheme(t, save = true) {
   document.querySelectorAll('#themeSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === (pro ? 'pro' : 'classic'))));
   if (save) { try { localStorage.setItem(STORE_THEME, pro ? 'pro' : 'classic'); } catch {} }
   if (typeof buildAccentRow === 'function') buildAccentRow();
+  setQuickPlaceholder();
+}
+// the quick-add example: Classic shows two, Professional one short one so it never gets cut off
+function setQuickPlaceholder() {
+  const q = document.getElementById('quickInput'); if (!q) return;
+  q.placeholder = document.documentElement.dataset.theme === 'pro' ? '... Math quiz due Friday 5pm' : '... Math quiz due Friday 5pm  /  Work shift Sat 9am to 5pm';
 }
 
 
@@ -2640,7 +2647,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let savedTheme = 'classic'; try { savedTheme = localStorage.getItem(STORE_THEME) === 'pro' ? 'pro' : 'classic'; } catch {}
   applyTheme(savedTheme, false);
   document.querySelectorAll('#themeSeg button').forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
-  buildAccentRow();
+  buildAccentRow(); setQuickPlaceholder();
   document.getElementById('accentReset').addEventListener('click', () => {
     const look = document.documentElement.dataset.theme === 'pro' ? 'pro' : 'classic';
     const m = accentSaved(); delete m[look]; try { localStorage.setItem(STORE_ACCENT, JSON.stringify(m)); } catch {}
