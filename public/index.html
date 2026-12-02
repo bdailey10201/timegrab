@@ -539,7 +539,7 @@
 
   /* logo: ink plate, yellow tile with a low tg, the T's bar reaching the tile, spaced yellow name */
   .brand { display:block; flex:none; width:auto; height:2.6rem; margin:0 .25rem; padding:0; background:none; border:0 !important; box-shadow:none !important; overflow:visible; }
-  .brand text { font-family:'Space Grotesk',system-ui,sans-serif; font-weight:700; text-rendering:geometricPrecision; }   /* no baseline snapping, so the T and its bridge rasterize identically */
+  .brand text { font-family:'Space Grotesk',system-ui,sans-serif; font-weight:700; text-rendering:geometricPrecision; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }   /* no baseline snapping, so the T and its bridge rasterize identically */
   .b-plate { fill:#1F1F1F; }
   .b-tile { fill:var(--accent); }
   .b-tg { fill:var(--accent-ink); }
@@ -823,15 +823,15 @@
 <header id="hero">
   <div id="heroL">
     <button id="toolsBtn" class="nav-btn" type="button" aria-expanded="false" aria-controls="tools" aria-label="Tools" title="Tools (S)">&#9776;</button>
-    <svg class="brand" viewBox="6 6 173 52" role="img" aria-label="TimeGrab" focusable="false">
-      <rect x="6" y="6" width="173" height="52" rx="6" class="b-plate"/>
+    <svg class="brand" viewBox="6 6 177 52" role="img" aria-label="TimeGrab" focusable="false">
+      <rect x="6" y="6" width="177" height="52" rx="6" class="b-plate"/>
       <rect x="10" y="10" width="44" height="44" rx="3" class="b-tile"/>
       <text x="32" y="48" font-size="25" letter-spacing="-1" text-anchor="middle" class="b-tg" aria-hidden="true">tg</text>
       <defs><clipPath id="tSlice"><rect x="63.1" y="0" width="1" height="64"/></clipPath></defs>
       <!-- bar into the tile: a slice of the T's own crossbar stretched left, so it has the font's exact thickness and height -->
-      <rect id="tBar" class="b-name" x="53.5" y="25" width="10" height="3" style="display:none"/>
+      <path id="tBar" class="b-name" d="" style="display:none"/>
       <g id="tSliceG" transform="translate(64.1 0) scale(10.6 1) translate(-64.1 0)"><g clip-path="url(#tSlice)"><text x="61.5" y="42" font-size="24" class="b-name" aria-hidden="true">T</text></g></g>
-      <text x="61.5" y="42" font-size="24" textLength="111" lengthAdjust="spacing" class="b-name" aria-hidden="true">TimeGrab</text>
+      <text x="61.5" y="42" font-size="24" textLength="111" lengthAdjust="spacing" class="b-name" aria-hidden="true"><tspan id="tGlyph">T</tspan>imeGrab</text>
     </svg>
   </div>
 
@@ -1863,7 +1863,6 @@ function applyTheme(t, save = true) {
 
 
 /* logo: measure the real T's crossbar from the loaded font and draw the bar to match it exactly */
-const BAR_PAD = 0;   // exact: the bar is the measured crossbar, no extra
 async function fitLogoBar() {
   try {
     if (document.fonts && document.fonts.load) await document.fonts.load('700 24px "Space Grotesk"', 'T');
@@ -1881,10 +1880,20 @@ async function fitLogoBar() {
     const col = x0 + Math.round(K * 2); let y0 = -1, y1 = -1;
     for (let py = 0; py < 700; py++) { if (A(col, py)) { if (y0 < 0) y0 = py; y1 = py; } else if (y0 >= 0) break; }
     if (y0 < 0 || y1 - y0 < K || y1 - y0 > 6 * K) return;      // not a plausible crossbar: keep the old slice
-    const X = 61.5, left = X + (x0 - OX) / K, top = 42 - (OY - y0) / K, bot = 42 - (OY - (y1 + 1)) / K;   // measured at 16x, so edges are good to 1/16 of a unit
-    bar.setAttribute('x', 53.5); bar.setAttribute('width', (left + 2.5 - 53.5).toFixed(3));
-    bar.setAttribute('y', (top - BAR_PAD).toFixed(3)); bar.setAttribute('height', (bot - top + 2 * BAR_PAD).toFixed(3));
+    // the T's other edges, same 16x measurement: right end of the crossbar, both sides of the stem, the foot
+    const yc = Math.round((y0 + y1) / 2); let xr = -1, sl = -1, sr = -1, yb = -1;
+    for (let px = 699; px >= 0; px--) if (A(px, yc)) { xr = px; break; }
+    const ys = OY - 4 * K;
+    for (let px = 0; px < 700; px++) if (A(px, ys)) { if (sl < 0) sl = px; sr = px; }
+    const sm = Math.round((sl + sr) / 2);
+    for (let py = y1 + 1; py < 700; py++) if (A(sm, py)) yb = py; else if (yb >= 0) break;
+    if (xr < 0 || sl < 0 || yb < 0 || sr - sl < K || sr - sl > 5 * K || yb < OY - 2 * K) return;   // not a plain T: leave the font's own T alone
+    const X = 61.5, U = (px) => X + (px - OX) / K, V = (py) => 42 - (OY - py) / K;
+    const L = 53.5, T0 = V(y0), B0 = V(y1 + 1), R = U(xr + 1), SL = U(sl), SR = U(sr + 1), FT = V(yb + 1);
+    // one shape: the bar, the crossbar and the stem, so the join cannot differ from the letter
+    bar.setAttribute('d', 'M' + [[L, T0], [R, T0], [R, B0], [SR, B0], [SR, FT], [SL, FT], [SL, B0], [L, B0]].map((p) => p[0].toFixed(3) + ' ' + p[1].toFixed(3)).join('L') + 'Z');
     bar.style.display = ''; if (old) old.style.display = 'none';
+    const tg = document.getElementById('tGlyph'); if (tg) tg.style.fill = 'transparent';
   } catch (e) {}
 }
 if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitLogoBar); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitLogoBar); }
