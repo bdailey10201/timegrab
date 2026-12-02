@@ -100,7 +100,7 @@
   .qbar:focus-within { border-color:var(--ink); }
   .qprompt { font-family:var(--mono); font-weight:700; color:var(--ink); }
   #quickInput { flex:1; min-width:0; border:0; background:transparent; outline:0; font-family:var(--typed); font-size:.75rem; font-weight:400; color:var(--ink); padding:.55rem 0; text-overflow:ellipsis; }
-  #quickInput::placeholder { color:#7A7A7A; opacity:1; }
+  #quickInput::placeholder { color:#6A6A6A; opacity:1; }   /* 5.4:1 on white */
   .qgo { padding:.28rem .65rem; }
   .qprev { position:absolute; left:0; top:calc(100% + 6px); z-index:45; max-width:100%; font-family:var(--mono); font-size:.75rem; padding:.3rem .55rem; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:6px; box-shadow:0 6px 18px rgba(0,0,0,.1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .qprev:empty { display:none; }
@@ -505,6 +505,82 @@
   @media (max-width:1100px) { #hero { padding:.8rem 1rem .6rem; } #app { padding:.5rem 1.2rem .4rem; } #calFrame { inset:.05rem calc(1.2rem - 6px) 0; } #starBanner { margin:0 1rem .5rem; } }
   @media (max-width:900px) { .arrow-btn { width:52px; height:34px; } #rangeTitle { font-size:1.35rem; min-width:7rem; } }
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { #calFrame { border-color:#1A1A1A; filter:none; } }
+
+  /* =====================================================================
+     accessibility pass: selected state, touch targets, type, arrows
+     ===================================================================== */
+  .seg button[aria-pressed="true"] { box-shadow:inset 0 0 0 1.5px #1A1A1A; font-weight:700; }
+  .fc .fc-timegrid-slot-label-cushion, .fc .fc-timegrid-axis-cushion, .fc-ev-time, .dh-sub, .cat-tag, .due-tag, .tl-note, .dh-more, #foot { font-size:.75rem; }
+  .fc-event:focus-visible, .fc-event:focus { outline:2px solid #1A1A1A; outline-offset:1px; }
+  .dh-more { line-height:18px; }
+  #calFrame.resizing { filter:none; }
+  .modal :focus-visible { outline:2px solid #1A1A1A; outline-offset:2px; }
+  @media (pointer: coarse) {
+    .nav-btn, .icon-btn, .btn, .seg button, .arrow-btn, .chip, .dh-hit, .dh-add { min-width:44px; min-height:44px; }
+    .done-box, .dh-check, .dr-row input[type="checkbox"] { width:28px; height:28px; }
+    .dh-task { min-height:44px; }
+  }
+
+  /* arrows: smaller, and centred on the month title */
+  #heroNav { align-items:center; gap:.15rem; }
+  #heroNav .btn { margin-left:.75rem; }
+  .arrow-btn { width:58px; height:38px; align-self:center; }
+  #rangeTitle { display:flex; align-items:center; justify-content:center; height:38px; margin:0 .1rem; line-height:1; }
+  @media (max-width:900px) { .arrow-btn { width:46px; height:32px; } #rangeTitle { height:32px; } }
+
+  /* month title a size down; arrows scaled to match */
+  #rangeTitle { font-size:1.3rem; height:30px; min-width:6.2rem; }
+  .arrow-btn { width:46px; height:30px; }
+  #heroNav .btn { margin-left:.6rem; }
+  @media (max-width:900px) { #rangeTitle { font-size:1.1rem; height:28px; min-width:5.2rem; } .arrow-btn { width:38px; height:26px; } }
+
+
+
+  /* logo: ink plate, yellow tile with a low tg, the T's bar reaching the tile, spaced yellow name */
+  .brand { display:block; flex:none; width:auto; height:2.6rem; margin:0 .25rem; padding:0; background:none; border:0 !important; box-shadow:none !important; overflow:visible; }
+  .brand text { font-family:'Space Grotesk',system-ui,sans-serif; font-weight:700; }
+  .b-plate { fill:#1F1F1F; }
+  .b-tile { fill:var(--accent); }
+  .b-tg { fill:var(--accent-ink); }
+  .b-name { fill:var(--accent); }
+  @media (max-width:900px) { .brand { height:2.2rem; } }
+
+  /* =====================================================================
+     type roles:  headers = Space Grotesk bold   |   regular text = Space Grotesk 400/500   |   details = Goldman
+     ===================================================================== */
+  /* headers and subheaders */
+  .tl-title, .sec-title, .dr-sec, .dh-month { font-family:'Space Grotesk',system-ui,sans-serif; font-size:.8125rem; font-weight:700; letter-spacing:0; text-transform:none; color:var(--ink); }
+  .tl-title { padding-bottom:.3rem; }
+  /* regular text */
+  .lbl, .toast, .toast button, #weekHint, .wk-go, .chip, .dr-empty, .dh-empty, .dh-add, .al-row, .tl-sec .btn { font-family:'Space Grotesk',system-ui,sans-serif; }
+  .lbl { font-size:.8125rem; font-weight:400; letter-spacing:0; color:var(--muted); }
+  .dr-empty { font-size:.8125rem; }
+  /* details: times, tags, counts, notes */
+  .fc-ev-time, .dh-sub, .cat-tag, .due-tag, .dr-kicker, .dr-sub, .al-date, .al-sub, .tl-note, #foot, .dh-more, .fc .fc-timegrid-slot-label-cushion, .fc .fc-timegrid-axis-cushion { font-family:'Goldman',sans-serif; font-weight:400; }
+  .dr-kicker { font-size:.75rem; letter-spacing:.1em; }
+
+  /* weekly day headers: "Sun   05" on one even line, titles bold */
+  .dh-top { display:flex; align-items:center; justify-content:flex-start; gap:.85rem; }
+  .dh-dow, .dh-num { display:inline-flex; align-items:center; height:1.7rem; margin:0; font-family:'Space Grotesk',system-ui,sans-serif; font-size:.9375rem; font-weight:700; line-height:1; letter-spacing:0; text-transform:none; }
+  .dh-dow { min-width:2.4rem; color:var(--ink); }
+  .dh-num { min-width:1.7rem; justify-content:center; }
+  .dh-sub { margin-top:.15rem; padding-left:0; }
+
+  /* the preview strip: empty state sits flush with the day title and the task pills */
+  .dh-tasks.empty { gap:2px; }
+  .dh-empty { padding:0; font-size:.8125rem; font-weight:400; color:var(--muted); line-height:1.6; }
+  .dh-add { align-self:flex-start; min-height:28px; padding:0; font-size:.8125rem; font-weight:500; text-decoration:underline; text-underline-offset:3px; color:var(--ink); }
+  .dh-add:hover { text-decoration-thickness:2px; }
+  .dh-more { padding-left:0; }
+
+  /* no label over the time axis; a black dotted line separates the preview strip from the hours */
+  .fc .fc-col-header th.fc-timegrid-axis::before { content:none; }
+  .fc-timegrid-divider { height:0 !important; padding:0 !important; background:none !important; border:0 !important; border-top:2px dotted #1A1A1A !important; }
+
+  .dh-top { align-items:flex-start; }   /* weekday and date share one top line; the Today label hangs below the weekday */
+  /* FullCalendar draws no divider row without an all-day section, so the dotted line sits on the bottom of the header block */
+  .fc-timeGridWeek-view .fc-scrollgrid-section-header > *, .fc-timeGridDay-view .fc-scrollgrid-section-header > *,
+  .fc-timegrid .fc-scrollgrid-section-header > * { border-bottom:2px dotted #1A1A1A !important; }
 </style>
 </head>
 <body>
@@ -523,7 +599,15 @@
 <header id="hero">
   <div id="heroL">
     <button id="toolsBtn" class="nav-btn" type="button" aria-expanded="false" aria-controls="tools" aria-label="Open tools" title="Tools">&#9776;</button>
-    <span class="brand">TimeGrab</span>
+    <svg class="brand" viewBox="6 6 173 52" role="img" aria-label="TimeGrab" focusable="false">
+      <rect x="6" y="6" width="173" height="52" rx="6" class="b-plate"/>
+      <rect x="10" y="10" width="44" height="44" rx="3" class="b-tile"/>
+      <text x="32" y="48" font-size="25" letter-spacing="-1" text-anchor="middle" class="b-tg" aria-hidden="true">tg</text>
+      <defs><clipPath id="tSlice"><rect x="63.6" y="0" width="1" height="64"/></clipPath></defs>
+      <!-- the T's own crossbar, a 1-unit slice of the glyph stretched left until it meets the tile: same thickness and height as the font -->
+      <g transform="translate(64.6 0) scale(12.6 1) translate(-64.6 0)"><g clip-path="url(#tSlice)"><text x="62" y="42" font-size="24" class="b-name" aria-hidden="true">T</text></g></g>
+      <text x="62" y="42" font-size="24" textLength="111" lengthAdjust="spacing" class="b-name" aria-hidden="true">TimeGrab</text>
+    </svg>
   </div>
 
   <div id="heroNav">
@@ -598,7 +682,7 @@
 <div id="starBanner" role="status" hidden><span id="starBannerText"></span><button id="starBannerView" class="btn" type="button">View</button><button id="starBannerClose" class="icon-btn" type="button" aria-label="Dismiss starred reminder">&#10005;</button></div>
 <div id="app"><div id="calFrame" aria-hidden="true"></div><main id="main"><div id="calendar"></div></main></div>
 <div id="weekHint">Open this week &rarr;</div>
-<footer id="foot"><span id="tzLabel">GMT</span><span>Monday start &middot; scroll for the full day</span></footer>
+<footer id="foot"><span id="tzLabel">GMT</span></footer>
 
 <!-- Task drawer: slides in from the right, frosted so the calendar still shows through -->
 <aside id="drawer" aria-hidden="true" aria-label="Pending tasks">
@@ -1369,7 +1453,7 @@ function initCalendar() {
     height: '100%', nowIndicator: true, expandRows: true,
     slotDuration: '00:30:00', slotLabelInterval: '01:00', scrollTime: '08:00:00',
     slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
-    eventDisplay: 'block', dayMaxEvents: 3, allDaySlot: false, slotEventOverlap: false, eventMinHeight: 24, eventShortHeight: 34, titleRangeSeparator: ' - ',
+    eventDisplay: 'block', eventInteractive: true, dayMaxEvents: 3, allDaySlot: false, slotEventOverlap: false, eventMinHeight: 24, eventShortHeight: 34, titleRangeSeparator: ' - ',
     views: {                                    // day, week and agenda share one clean look
       timeGridWeek: { titleFormat: { month: 'long', day: 'numeric' } },
       timeGridDay: { titleFormat: { weekday: 'long', month: 'long', day: 'numeric' } },
@@ -1381,7 +1465,7 @@ function initCalendar() {
     eventContent(arg) {
       const wrap = el('div', 'fc-ev');
       const box = el('input', 'done-box');
-      box.type = 'checkbox'; box.checked = arg.event.extendedProps.done; box.title = 'Mark completed';
+      box.type = 'checkbox'; box.checked = arg.event.extendedProps.done; box.title = 'Mark ' + arg.event.title + ' completed'; box.setAttribute('aria-label', 'Mark ' + arg.event.title + ' completed');
       box.style.accentColor = arg.event.backgroundColor;
       const body = el('div', 'fc-ev-body');
       const month = arg.view.type === 'dayGridMonth';
@@ -1479,12 +1563,10 @@ function taskPreview(date) {
     box.append(row);
   });
   if (!pending.length) {
-    box.append(el('div', 'dh-empty', done ? `✓ ${done} filed` : 'No tasks planned'));
-    if (dateKey(date) === dateKey(new Date())) {                 // today only, so the empty state invites the next action without nagging every column
-      const add = el('button', 'dh-add', '+ Add assignment'); add.type = 'button';
-      add.addEventListener('click', (e) => { e.stopPropagation(); openEdit(newItem({ date: dateKey(date), kind: 'assignment' }), true); });
-      box.append(add);
-    }
+    box.append(el('div', 'dh-empty', done ? `✓ ${done} filed` : 'Nothing today'));
+    const add = el('button', 'dh-add', '+ Add Event / Assignment'); add.type = 'button';   // the editor's Type switch picks event or assignment
+    add.addEventListener('click', (e) => { e.stopPropagation(); openEdit(newItem({ date: dateKey(date), kind: 'assignment' }), true); });
+    box.append(add);
   }
   else if (pending.length > 3) box.append(el('div', 'dh-more', `+ ${pending.length - 3} more`));
   else if (done) box.append(el('div', 'dh-more', `✓ ${done} filed`));
@@ -1547,7 +1629,7 @@ function drawerRow(o) {
   const done = isDone(o.item, o.key);
   const row = el('div', 'dr-row' + (done ? ' done ' + (o.item.kind === 'assignment' ? 'stamp-filed' : 'stamp-done') : '') + (done && freshStamp === `${o.item.id}|${o.key}` ? ' stamp-new' : ''));
   row.style.borderLeftColor = colorOf(o.item);
-  const cb = el('input'); cb.type = 'checkbox'; cb.checked = done; cb.setAttribute('aria-label', 'Completed'); cb.style.accentColor = '#1A1A1A';
+  const cb = el('input'); cb.type = 'checkbox'; cb.checked = done; cb.setAttribute('aria-label', 'Mark ' + o.item.title + ' completed'); cb.style.accentColor = '#1A1A1A';
   cb.addEventListener('click', (e) => { e.stopPropagation(); toggleDone(o.item.id, o.key); });
   const txt = el('div', 't');
   const when = o.date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }) +
@@ -1672,7 +1754,7 @@ function renderCatManager(focusLast = false) {
 }
 
 function deleteCategory(c) {
-  if (cats.length <= 1) return alert('You need at least one category.');
+  if (cats.length <= 1) return showToast('Keep at least one category.');
   const used = items.filter((i) => i.category === c.id).length;
   const msg = used ? `Delete "${c.name}"? Its ${used} item${used === 1 ? '' : 's'} will move to another category.` : `Delete "${c.name}"?`;
   if (!confirm(msg)) return;
@@ -1894,7 +1976,7 @@ function closeEdit() { $('editModal').classList.remove('is-open'); editing = nul
 
 function saveEdit() {
   const it = editing.item;
-  if (!it.start || isNaN(parseLocal(it.start))) return alert('Please choose a date.');
+  if (!it.start || isNaN(parseLocal(it.start))) return showToast('Choose a date before saving.');
   it.title = (it.title || '').trim() || 'Untitled';
   tidyItem(it);
   if (editing.isNew) items.push(it); else items = items.map((x) => (x.id === it.id ? it : x));
@@ -1902,9 +1984,11 @@ function saveEdit() {
 }
 function deleteEdit() {
   const it = editing.item;
-  if (!confirm(it.recurring ? 'Delete this weekly item and all of its occurrences?' : 'Delete this item?')) return;
+  if (it.recurring && !confirm('Delete this weekly item and all of its occurrences?')) return;   // a whole series asks first; one item just goes, with Undo
+  const before = items.slice();
   items = items.filter((x) => x.id !== it.id);
   saveItems(); closeEdit(); refresh();
+  if (!it.recurring) showToast('Deleted “' + (it.title || 'Untitled') + '”.', () => { items = before; saveItems(); refresh(); });
 }
 
 /* ================= Upload + server parse ================= */
@@ -2255,10 +2339,40 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') { closeStage(); closeEdit(); closeExport(); closeImport(); closeAlert(); closeDrawer(); closeTools(); hideNote(true); $('catModal').classList.remove('is-open'); }
     // Ctrl/Cmd+Z undoes the last undoable action while its toast is up (inside a field that has text it stays text-undo)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && lastUndo && !(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.value)) { e.preventDefault(); const u = lastUndo; lastUndo = null; u(); hideToast(); }
+    // calendar shortcuts, only when no field or dialog has the keyboard
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName) && !document.querySelector('.modal.is-open')) {
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowLeft') { e.preventDefault(); calendar.prev(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); calendar.next(); }
+      else if (k === 't') calendar.today();
+      else if (k === 'd') calendar.changeView('timeGridDay');
+      else if (k === 'w') calendar.changeView('timeGridWeek');
+      else if (k === 'm') calendar.changeView('dayGridMonth');
+    }
     // press / to jump to the quick add bar
     if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); $('quickInput').focus(); }
   });
 
+  /* dialogs: focus moves in on open, returns to where it was on close, and the page behind goes inert */
+  const behind = ['hero', 'app', 'foot', 'starBanner'].map((id) => $(id)).filter(Boolean);
+  document.querySelectorAll('.modal').forEach((m) => {
+    let opener = null;
+    new MutationObserver(() => {
+      const open = m.classList.contains('is-open');
+      if (open && !m._open) {
+        m._open = true; opener = document.activeElement;
+        behind.forEach((n) => n.setAttribute('inert', ''));
+        const f = m.querySelector('input:not([type=hidden]), select, textarea, button');
+        setTimeout(() => (f || m).focus && (f || m).focus(), 30);
+      } else if (!open && m._open) {
+        m._open = false;
+        if (!document.querySelector('.modal.is-open')) behind.forEach((n) => n.removeAttribute('inert'));
+        if (opener && document.contains(opener) && typeof opener.focus === 'function') opener.focus();
+      }
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  });
+  /* the sprayed outline is a heavy filter: rest it while the window is being resized */
+  let rz; window.addEventListener('resize', () => { $('calFrame').classList.add('resizing'); clearTimeout(rz); rz = setTimeout(() => $('calFrame').classList.remove('resizing'), 180); });
 });
 </script>
 </body>
