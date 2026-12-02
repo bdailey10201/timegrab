@@ -584,6 +584,69 @@
 
   /* arrows lifted: the tail of each arrow sits level with the Dec 2026 lettering and the head curves up past it */
   .arrow-btn i { inset:-5px 0 5px 0; }
+
+  /* ---------- tools panel review pass ---------- */
+  #toolsScrim { position:fixed; inset:0; z-index:59; background:rgba(0,0,0,.07); }
+  #toolsScrim[hidden] { display:none; }
+  .tl-sec .btn::before { content:none !important; }
+  .tl-sec .btn { gap:.55rem; }
+  .tl-sec .btn .ti { flex:none; width:20px; height:20px; padding:2px; box-sizing:border-box; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; color:var(--muted); }
+  #importBtn .ti { color:var(--accent-ink); }
+  .tl-sec .btn[aria-pressed="true"] { background:var(--chip); border-color:var(--ink); color:var(--ink); }
+  .tl-sec .btn[aria-pressed="true"] .ti { fill:currentColor; color:var(--ink); }
+  .tl-note { font-family:'Space Grotesk',system-ui,sans-serif; font-size:.75rem; line-height:1.5; letter-spacing:0; }
+  #starCount, #noteCount { font-family:'Goldman',sans-serif; }
+  #catChips .chip { min-height:28px; }
+  #catChips .chip[aria-pressed="false"] { border:1px dashed #8F8977; }
+  .tl-tips summary { display:flex; align-items:center; gap:.5rem; min-height:32px; padding:0 .5rem; cursor:pointer; list-style:none; font-family:'Space Grotesk',system-ui,sans-serif; font-size:.8125rem; font-weight:700; border-radius:8px; }
+  .tl-tips summary::-webkit-details-marker { display:none; }
+  .tl-tips summary::before { content:'\25B8'; display:inline-block; width:20px; text-align:center; color:var(--muted); transition:transform .15s; }
+  .tl-tips[open] summary::before { transform:rotate(90deg); }
+  .tl-tips summary:hover { background:var(--chip); }
+  .tl-tips .tl-note { margin-top:.4rem; }
+  .tl-tips b { font-weight:700; }
+  @media (pointer: coarse) { .tl-tips summary { min-height:44px; } }
+  @media (prefers-reduced-motion: reduce) { #tools, .tl-tips summary::before { transition:none; } }
+
+  /* ---------- category manager: solid gray cards, round color well, color on the bottom edge ---------- */
+  #catManager .ev-row { background:#DCDCDC; border:0; border-bottom:6px solid #888; border-radius:12px; box-shadow:none; padding:.8rem .9rem .75rem; }
+  #catManager .ev-row .fld { background:#F6F6F6; border-color:#C4C4C4; }
+  #catManager .ev-row .lbl, #catManager .ev-row label { color:#4A4A4A; }
+  #catManager input[type="color"] { -webkit-appearance:none; appearance:none; flex:none; width:2.4rem; height:2.4rem; padding:3px; border:2px solid #F6F6F6; border-radius:50%; background:#F6F6F6; cursor:pointer; box-shadow:0 0 0 1px #B8B8B8; }
+  #catManager input[type="color"]::-webkit-color-swatch-wrapper { padding:0; }
+  #catManager input[type="color"]::-webkit-color-swatch { border:0; border-radius:50%; }
+  #catManager input[type="color"]::-moz-color-swatch { border:0; border-radius:50%; }
+  #catManager input[type="color"]:focus-visible { outline:2px solid #1A1A1A; outline-offset:2px; }
+  #catManager .btn-danger { background:#F6F6F6; border-color:#C4C4C4; }
+  #catManager { padding:1rem; display:flex; flex-direction:column; gap:.75rem; }
+  #catManager .ev-row > div:first-child { display:flex; align-items:center; gap:.5rem; }
+  #catManager .ev-row > div:first-child .fld { flex:1; min-width:0; }
+  #catManager, #catManager * { box-sizing:border-box; }
+
+  /* ---------- solid category colors on events, daily preview and the task drawer ---------- */
+  .fc-event { background:var(--evc, var(--evbg)) !important; border:1px solid color-mix(in srgb, var(--evc, var(--evline)) 82%, #000) !important; color:var(--evt, var(--ink)) !important; }
+  .fc-event .fc-event-main, .fc-event.is-done .fc-event-main { color:var(--evt, var(--ink)) !important; }
+  .fc-event .fc-ev-time { color:inherit; opacity:.85; }
+  .fc-event.is-done { background:color-mix(in srgb, var(--evc, var(--evbg)) 42%, var(--card)) !important; background-image:none !important; }
+  .fc-event.is-done .fc-event-main { color:var(--ink) !important; }
+  .fc-event.is-done .fc-ev { filter:none; }
+  .dh-task { background:var(--c, var(--chip)); border:1px solid color-mix(in srgb, var(--c, var(--line)) 82%, #000); color:var(--t, var(--ink)); }
+  .dh-tasks:hover .dh-task { background:var(--c, var(--chip)); filter:brightness(.95); }
+  .dh-check { accent-color:var(--t, var(--ink)); }
+  .dr-row { background:var(--c, var(--chip)); border:1px solid color-mix(in srgb, var(--c, var(--line)) 82%, #000); color:var(--t, var(--ink)); }
+  .dr-row:hover { background:var(--c, var(--chip)); filter:brightness(.96); }
+  .dr-row .dr-sub { color:inherit; opacity:.85; }
+  .dr-row .dr-star { color:inherit; }
+  .dr-row.done { background:color-mix(in srgb, var(--c, var(--chip)) 42%, var(--surface)); color:var(--ink); }
+  /* category color picker: a round well that opens a row of muted swatches */
+  .cat-well { flex:none; width:2.4rem; height:2.4rem; border-radius:50%; border:2px solid #F6F6F6; box-shadow:0 0 0 1px #B8B8B8; cursor:pointer; }
+  .cat-well:focus-visible, .cat-sw:focus-visible { outline:2px solid #1A1A1A; outline-offset:2px; }
+  .cat-swatches { display:flex; flex-wrap:wrap; gap:.5rem; padding:.7rem .1rem .2rem; }
+  .cat-swatches[hidden] { display:none; }
+  .cat-sw { width:28px; height:28px; border-radius:50%; border:2px solid #F6F6F6; box-shadow:0 0 0 1px #B8B8B8; cursor:pointer; }
+  .cat-sw[aria-checked="true"] { box-shadow:0 0 0 2px #1A1A1A; }
+  .cat-sw[aria-checked="true"]::after { content:'\2713'; font-size:.8rem; font-weight:700; color:#1A1A1A; }
+  @media (pointer: coarse) { .cat-sw { width:44px; height:44px; } .cat-well { width:44px; height:44px; } }
 </style>
 </head>
 <body>
@@ -601,7 +664,7 @@
 </defs></svg>
 <header id="hero">
   <div id="heroL">
-    <button id="toolsBtn" class="nav-btn" type="button" aria-expanded="false" aria-controls="tools" aria-label="Open tools" title="Tools">&#9776;</button>
+    <button id="toolsBtn" class="nav-btn" type="button" aria-expanded="false" aria-controls="tools" aria-label="Tools" title="Tools (S)">&#9776;</button>
     <svg class="brand" viewBox="6 6 173 52" role="img" aria-label="TimeGrab" focusable="false">
       <rect x="6" y="6" width="173" height="52" rx="6" class="b-plate"/>
       <rect x="10" y="10" width="44" height="44" rx="3" class="b-tile"/>
@@ -646,38 +709,39 @@
 </header>
 
 <!-- Tools: the old sidebar, restyled. Every original control lives here. -->
+<div id="toolsScrim" hidden></div>
 <aside id="tools" aria-hidden="true" aria-label="Tools">
   <div class="tl-head"><h2>Tools</h2><button id="toolsClose" class="icon-btn" aria-label="Close tools">&#10005;</button></div>
   <div class="tl-body">
     <section class="tl-sec">
       <div class="tl-title">Capture</div>
-      <button id="importBtn" class="btn btn-primary tl-wide">&uarr; Import Screenshot (OCR)</button>
-      <div class="tl-two"><button id="addBtn" class="btn">+ Event</button><button id="addAssignBtn" class="btn">+ Assignment</button></div>
+      <button id="importBtn" class="btn btn-primary tl-wide"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10"/></svg><span>Import from Screenshot&hellip;</span></button>
+      <div class="tl-two"><button id="addBtn" class="btn"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span>Event</span></button><button id="addAssignBtn" class="btn"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span>Assignment</span></button></div>
       <p class="tl-note">Canvas lists and work-shift grids are read on this computer, then you review them before anything is added.</p>
     </section>
     <section class="tl-sec">
       <div class="tl-title">Categories</div>
       <div id="catChips" class="chips" aria-label="Category filters"></div>
-      <div class="tl-two"><button id="catAdd" class="btn">+ Category</button><button id="catEdit" class="btn">&#9998; Edit Colors</button></div>
+      <div class="tl-two"><button id="catAdd" class="btn"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg><span>Category</span></button><button id="catEdit" class="btn"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 13 .6-2.7 7.2-7.2a1.2 1.2 0 0 1 1.7 0l.4.4a1.2 1.2 0 0 1 0 1.7L5.7 12.4z"/></svg><span>Edit Colors</span></button></div>
     </section>
     <section class="tl-sec">
-      <div class="tl-title">Starred &middot; alerts</div>
-      <button id="starOnlyBtn" class="btn tl-wide" aria-pressed="false">&#9733; Show Starred Only</button>
-      <button id="starAlertBtn" class="btn tl-wide">Show Starred, Next 30 Days</button>
+      <div class="tl-title">Starred</div>
+      <button id="starOnlyBtn" class="btn tl-wide" aria-pressed="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.4l-3.6 1.9.7-4L2.2 6.5l4-.6z"/></svg><span>Show Starred Only</span></button>
+      <button id="starAlertBtn" class="btn tl-wide"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7a4 4 0 0 1 8 0v4l1 1H3zM6.5 14h3"/></svg><span>Show Starred, Next 30 Days</span></button>
       <p id="starCount" class="tl-note"></p>
     </section>
     <section class="tl-sec">
-      <div class="tl-title">Sticky notes</div>
-      <p class="tl-note">Add a note when you edit any item. Hover the &#9998; on an event to read it, or tap it to pin it open.</p>
-      <p id="noteCount" class="tl-note"></p>
-    </section>
-    <section class="tl-sec">
-      <div class="tl-title">Quick Add tips</div>
-      <p class="tl-note">Press / to jump to the bar.<br>New: &ldquo;Math quiz due Friday 5pm&rdquo;.<br>Move: &ldquo;Move gym on Monday to Tuesday 7am&rdquo;.</p>
-    </section>
-    <section class="tl-sec">
       <div class="tl-title">Save</div>
-      <div class="tl-two"><button id="exportBtn" class="btn">Export .ics</button></div>
+      <div class="tl-two"><button id="exportBtn" class="btn"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v8M4.5 8 8 11.5 11.5 8M3 13.5h10"/></svg><span>Export .ics</span></button></div>
+    </section>
+    <section class="tl-sec">
+      <details class="tl-tips">
+        <summary>Tips &amp; notes</summary>
+        <p class="tl-note">Press <b>S</b> to show or hide this panel, and <b>/</b> to jump to Quick Add.</p>
+        <p class="tl-note">New: &ldquo;Math quiz due Friday 5pm&rdquo;.<br>Move: &ldquo;Move gym on Monday to Tuesday 7am&rdquo;.</p>
+        <p class="tl-note">Add a note when you edit any item. Hover the &#9998; on an event to read it, or tap it to pin it open.</p>
+        <p id="noteCount" class="tl-note"></p>
+      </details>
     </section>
   </div>
 </aside>
@@ -762,7 +826,7 @@
   <div class="sheet" style="max-width:40rem">
     <div class="sheet-head">
       <h2 id="catTitle" class="text-lg font-semibold">Categories</h2>
-      <p class="text-sm" style="color:var(--muted)">Pick a color and, optionally, keywords. When a screenshot is parsed, items containing these words are filed under the category automatically.</p>
+      <p class="text-sm" style="color:var(--muted)">Choose a color for each category and add keywords for the schedule parser to look for. Imported items that contain those keywords are filed under the matching category automatically.</p>
     </div>
     <div id="catManager" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
     <div class="sheet-foot">
@@ -817,16 +881,22 @@
 const STORE_ITEMS = 'schedule.items.v1';
 const STORE_CATS = 'schedule.cats.v1';
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const PALETTE = ['#7C4DFF', '#00A88F', '#C2185B', '#D4A017', '#6D7F2E', '#8E8E8E', '#FF8A00', '#2E7D32'];
+/* muted, paper-friendly category colors: the only choices the color picker offers */
+const MUTED = [
+  ['Dusty blue', '#A9BCD0'], ['Sky', '#B4CBDD'], ['Teal', '#9FC4BE'], ['Sage', '#B5C4A8'],
+  ['Moss', '#A3B592'], ['Butter', '#DDD08A'], ['Sand', '#D8CBA0'], ['Apricot', '#E2BE96'],
+  ['Terracotta', '#D9A58E'], ['Rose', '#D9B3B0'], ['Mauve', '#CDB0C4'], ['Lavender', '#C0B6D6'], ['Stone', '#BDB8AE'],
+];
+const PALETTE = MUTED.map((m) => m[1]);
 
 const DEFAULT_CATS = [
-  { id: 'work', name: 'Work', color: '#1A1A1A', visible: true,
+  { id: 'work', name: 'Work', color: '#A9BCD0', visible: true,
     keywords: ['shift', 'coverage', 'training', 'on call', 'on-call', 'opening', 'closing', 'stocking', 'register', 'meeting', 'standup'] },
-  { id: 'school', name: 'School', color: '#E5FF00', visible: true,
+  { id: 'school', name: 'School', color: '#DDD08A', visible: true,
     keywords: ['lecture', 'class', 'exam', 'midterm', 'final', 'seminar', 'section', 'office hours', 'tutorial', 'discussion', 'recitation'] },
-  { id: 'homework', name: 'Homework', color: '#FF5A1F', visible: true,
+  { id: 'homework', name: 'Homework', color: '#D9A58E', visible: true,
     keywords: ['assignment', 'homework', 'hw', 'problem set', 'pset', 'essay', 'paper', 'project', 'reading', 'lab report', 'worksheet', 'submission', 'submit', 'quiz', 'due'] },
-  { id: 'personal', name: 'Personal', color: '#4A6FA5', visible: true,
+  { id: 'personal', name: 'Personal', color: '#B5C4A8', visible: true,
     keywords: ['dentist', 'doctor', 'appointment', 'birthday', 'dinner', 'lunch', 'gym', 'party', 'haircut', 'flight', 'vet', 'trip'] },
 ];
 
@@ -843,7 +913,7 @@ function loadCats() {
   try {
     const r = JSON.parse(localStorage.getItem(STORE_CATS) || 'null');
     if (Array.isArray(r) && r.length && r.every((c) => c && c.id && c.name && /^#[0-9a-f]{6}$/i.test(c.color))) {
-      const OLD = { work: ['#3b82f6', '#2f6b4f'], school: ['#8b5cf6', '#3f7cac'], homework: ['#ef4444', '#c2553f'], personal: ['#10b981', '#b8923a'] };
+      const OLD = { work: ['#3b82f6', '#2f6b4f', '#1a1a1a'], school: ['#8b5cf6', '#3f7cac', '#e5ff00'], homework: ['#ef4444', '#c2553f', '#ff5a1f'], personal: ['#10b981', '#b8923a', '#4a6fa5'] };
       return r.map((c) => {
         const d = DEFAULT_CATS.find((x) => x.id === c.id);
         const color = d && (OLD[c.id] || []).includes(String(c.color).toLowerCase()) ? d.color : c.color;   // untouched older defaults get the new palette
@@ -888,6 +958,11 @@ function resolveCatId(v) {
 const catById = (id) => cats.find((c) => c.id === id) || cats[0];
 const colorOf = (item) => catById(item.category).color;
 const catVisible = (id) => catById(id).visible !== false;
+function inkOn(hex) {   // dark ink or white, whichever reads better on this fill
+  const n = parseInt(hex.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  const L = .2126 * ch[0] + .7152 * ch[1] + .0722 * ch[2];
+  return (L + .05) / (0.0137 + .05) >= (1.05) / (L + .05) ? '#1F1F1F' : '#FFFFFF';
+}
 function textOn(hex) {
   const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
   return 0.299 * r + 0.587 * g + 0.114 * b > 165 ? '#1f2937' : '#ffffff';
@@ -1413,7 +1488,7 @@ function el(tag, cls, text) {
   return e;
 }
 function field(label, input) { const w = el('div'); w.append(el('div', 'lbl', label), input); return w; }
-const nextColor = () => PALETTE[cats.length % PALETTE.length];
+const nextColor = () => PALETTE.find((c) => !cats.some((k) => k.color.toLowerCase() === c.toLowerCase())) || PALETTE[cats.length % PALETTE.length];
 
 /* ================= Calendar ================= */
 let freshStamp = null, lastStart = null, lastViewType = null;
@@ -1494,7 +1569,7 @@ function initCalendar() {
       frame.append(b);
     },
 
-    eventDidMount(info) { info.el.style.setProperty('--evc', info.event.backgroundColor); info.el.title = `${info.event.title} · ${catById(info.event.extendedProps.category).name}`; },   // category colour becomes the left edge
+    eventDidMount(info) { info.el.style.setProperty('--evc', info.event.backgroundColor); info.el.style.setProperty('--evt', inkOn(info.event.backgroundColor)); info.el.title = `${info.event.title} · ${catById(info.event.extendedProps.category).name}`; },   // category colour becomes the left edge
 
     eventClick(info) {
       const p = info.event.extendedProps;
@@ -1558,7 +1633,7 @@ function taskPreview(date) {
   box.setAttribute('role', 'button'); box.tabIndex = 0; box.title = 'Open this day’s tasks';
   pending.forEach((o, idx) => {                                // every assignment is held here; only three show at a glance
     const row = el('div', 'dh-task' + (idx >= 3 ? ' over' : ''));
-    row.style.setProperty('--c', colorOf(o.item));
+    row.style.setProperty('--c', colorOf(o.item)); row.style.setProperty('--t', inkOn(colorOf(o.item)));
     const hit = el('label', 'dh-hit'), cb = el('input', 'dh-check'); cb.type = 'checkbox'; cb.title = 'Mark done'; cb.setAttribute('aria-label', 'Mark ' + o.item.title + ' done');
     hit.append(cb);
     hit.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleDone(o.item.id, o.key); });
@@ -1604,8 +1679,22 @@ function refreshHeaders() {
 }
 
 /* ================= Tools panel (the restyled sidebar) ================= */
-function openTools() { $('tools').classList.add('open'); $('tools').setAttribute('aria-hidden', 'false'); $('toolsBtn').setAttribute('aria-expanded', 'true'); updateToolsInfo(); }
-function closeTools() { $('tools').classList.remove('open'); $('tools').setAttribute('aria-hidden', 'true'); $('toolsBtn').setAttribute('aria-expanded', 'false'); }
+function syncInert() {
+  const modal = !!document.querySelector('.modal.is-open'), tools = $('tools').classList.contains('open');
+  ['hero', 'app', 'foot', 'starBanner'].forEach((id) => { const n = $(id); if (n) n.toggleAttribute('inert', modal || tools); });
+  $('tools').toggleAttribute('inert', modal);
+}
+function openTools() {
+  $('tools').classList.add('open'); $('tools').setAttribute('aria-hidden', 'false'); $('toolsBtn').setAttribute('aria-expanded', 'true');
+  $('toolsScrim').hidden = false; syncInert(); updateToolsInfo();
+  setTimeout(() => $('toolsClose').focus(), 30);
+}
+function closeTools() {
+  const was = $('tools').classList.contains('open');
+  $('tools').classList.remove('open'); $('tools').setAttribute('aria-hidden', 'true'); $('toolsBtn').setAttribute('aria-expanded', 'false');
+  $('toolsScrim').hidden = true; syncInert();
+  if (was && !document.querySelector('.modal.is-open')) { const a = document.activeElement; if (!a || a === document.body || $('tools').contains(a)) $('toolsBtn').focus(); }
+}
 function updateToolsInfo() {
   const stars = items.filter((i) => i.important).length, notes = items.filter((i) => i.note).length;
   $('starCount').textContent = `${stars} starred item${stars === 1 ? '' : 's'} in total.`;
@@ -1631,7 +1720,7 @@ function refreshDrawer() { if (drawerDate) renderDrawer(); }
 function drawerRow(o) {
   const done = isDone(o.item, o.key);
   const row = el('div', 'dr-row' + (done ? ' done ' + (o.item.kind === 'assignment' ? 'stamp-filed' : 'stamp-done') : '') + (done && freshStamp === `${o.item.id}|${o.key}` ? ' stamp-new' : ''));
-  row.style.borderLeftColor = colorOf(o.item);
+  row.style.setProperty('--c', colorOf(o.item)); row.style.setProperty('--t', inkOn(colorOf(o.item)));
   const cb = el('input'); cb.type = 'checkbox'; cb.checked = done; cb.setAttribute('aria-label', 'Mark ' + o.item.title + ' completed'); cb.style.accentColor = '#1A1A1A';
   cb.addEventListener('click', (e) => { e.stopPropagation(); toggleDone(o.item.id, o.key); });
   const txt = el('div', 't');
@@ -1734,15 +1823,25 @@ function renderCatManager(focusLast = false) {
   const box = $('catManager');
   box.replaceChildren();
   cats.forEach((c) => {
-    const row = el('div', 'ev-row'); row.style.borderLeftColor = c.color;
+    const row = el('div', 'ev-row'); row.style.borderBottomColor = c.color;
     const top = el('div', 'flex items-center gap-2');
-    const color = el('input'); color.type = 'color'; color.value = c.color; color.setAttribute('aria-label', 'Color');
-    color.addEventListener('input', () => { c.color = color.value; row.style.borderLeftColor = c.color; categoriesChanged(); });
+    const well = el('button', 'cat-well'); well.type = 'button'; well.style.background = c.color;
+    well.setAttribute('aria-label', 'Color for ' + c.name); well.setAttribute('aria-expanded', 'false');
+    const sw = el('div', 'cat-swatches'); sw.hidden = true; sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'Colors for ' + c.name);
+    const mark = () => sw.querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.c.toLowerCase() === c.color.toLowerCase())));
+    MUTED.forEach(([label, hex]) => {
+      const x = el('button', 'cat-sw'); x.type = 'button'; x.dataset.c = hex; x.style.background = hex; x.title = label;
+      x.setAttribute('role', 'radio'); x.setAttribute('aria-label', label);
+      x.addEventListener('click', () => { c.color = hex; row.style.borderBottomColor = hex; well.style.background = hex; mark(); categoriesChanged(); });
+      sw.append(x);
+    });
+    mark();
+    well.addEventListener('click', () => { sw.hidden = !sw.hidden; well.setAttribute('aria-expanded', String(!sw.hidden)); });
     const name = el('input', 'fld font-medium'); name.value = c.name; name.setAttribute('aria-label', 'Category name');
     name.addEventListener('change', () => { c.name = name.value.trim() || 'Untitled'; name.value = c.name; categoriesChanged(); });
     const del = el('button', 'btn btn-danger', 'Delete'); del.type = 'button';
     del.addEventListener('click', () => deleteCategory(c));
-    top.append(color, name, del);
+    top.append(well, name, del);
     const kw = el('input', 'fld'); kw.value = (c.keywords || []).join(', ');
     kw.placeholder = 'Keywords, comma separated (e.g. gym, run, soccer)';
     kw.setAttribute('aria-label', 'Keywords');
@@ -1750,7 +1849,7 @@ function renderCatManager(focusLast = false) {
       c.keywords = kw.value.split(',').map((k) => k.trim().toLowerCase()).filter(Boolean);
       saveCats();
     });
-    row.append(top, field('Auto-detect keywords', kw));
+    row.append(top, sw, field('Auto-detect keywords', kw));
     box.append(row);
   });
   if (focusLast) { const names = box.querySelectorAll('input.fld.font-medium'); const n = names[names.length - 1]; if (n) { n.focus(); n.select(); } }
@@ -2275,6 +2374,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // tools panel, starred controls
   $('toolsBtn').addEventListener('click', () => ($('tools').classList.contains('open') ? closeTools() : openTools()));
   $('toolsClose').addEventListener('click', closeTools);
+  $('toolsScrim').addEventListener('click', closeTools);
   $('starOnlyBtn').addEventListener('click', () => { filters.starredOnly = !filters.starredOnly; $('starOnlyBtn').setAttribute('aria-pressed', String(filters.starredOnly)); refresh(); });
   $('starAlertBtn').addEventListener('click', () => {
     if (importantUpcoming(items, new Date(), 30).length) showImportantAlert();
@@ -2342,12 +2442,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') { closeStage(); closeEdit(); closeExport(); closeImport(); closeAlert(); closeDrawer(); closeTools(); hideNote(true); $('catModal').classList.remove('is-open'); }
     // Ctrl/Cmd+Z undoes the last undoable action while its toast is up (inside a field that has text it stays text-undo)
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && lastUndo && !(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.value)) { e.preventDefault(); const u = lastUndo; lastUndo = null; u(); hideToast(); }
+    // S closes the open Tools panel even while a button inside it has focus
+    if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey && !e.altKey && $('tools').classList.contains('open') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.querySelector('.modal.is-open')) { closeTools(); return; }
     // calendar shortcuts, only when no field or dialog has the keyboard
     if (!e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement.tagName) && !document.querySelector('.modal.is-open')) {
       const k = e.key.toLowerCase();
       if (e.key === 'ArrowLeft') { e.preventDefault(); calendar.prev(); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); calendar.next(); }
       else if (k === 't') calendar.today();
+      else if (k === 's') ($('tools').classList.contains('open') ? closeTools() : openTools());
       else if (k === 'd') calendar.changeView('timeGridDay');
       else if (k === 'w') calendar.changeView('timeGridWeek');
       else if (k === 'm') calendar.changeView('dayGridMonth');
@@ -2364,12 +2467,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const open = m.classList.contains('is-open');
       if (open && !m._open) {
         m._open = true; opener = document.activeElement;
-        behind.forEach((n) => n.setAttribute('inert', ''));
+        syncInert();
         const f = m.querySelector('input:not([type=hidden]), select, textarea, button');
         setTimeout(() => (f || m).focus && (f || m).focus(), 30);
       } else if (!open && m._open) {
         m._open = false;
-        if (!document.querySelector('.modal.is-open')) behind.forEach((n) => n.removeAttribute('inert'));
+        syncInert();
         if (opener && document.contains(opener) && typeof opener.focus === 'function') opener.focus();
       }
     }).observe(m, { attributes: true, attributeFilter: ['class'] });
