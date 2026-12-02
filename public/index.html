@@ -683,8 +683,8 @@
   html[data-theme="pro"] #hero .nav-btn { border-radius:10px; width:40px; height:40px; background:var(--card); }
   html[data-theme="pro"] .brand { border:0 !important; }
   html[data-theme="pro"] .b-plate { fill:#07090C; stroke:#2A2F38; stroke-width:1; }
-  html[data-theme="pro"] .b-tile, html[data-theme="pro"] .b-name { fill:#5AA9FF; }
-  html[data-theme="pro"] .b-tg { fill:#07121F; }
+  html[data-theme="pro"] .b-tile, html[data-theme="pro"] .b-name { fill:var(--accent); }
+  html[data-theme="pro"] .b-tg { fill:var(--accent-ink); }
   html[data-theme="pro"] #heroNav { gap:0; }
   html[data-theme="pro"] #rangeTitle { order:0; display:flex; align-items:baseline; gap:0; height:auto; min-width:0; margin:0 1rem 0 .5rem; font-size:1.625rem; font-weight:700; letter-spacing:-.02em; line-height:1; }
   html[data-theme="pro"] #rangeText { font-weight:700; }
@@ -829,7 +829,8 @@
       <text x="32" y="48" font-size="25" letter-spacing="-1" text-anchor="middle" class="b-tg" aria-hidden="true">tg</text>
       <defs><clipPath id="tSlice"><rect x="63.1" y="0" width="1" height="64"/></clipPath></defs>
       <!-- bar into the tile: a slice of the T's own crossbar stretched left, so it has the font's exact thickness and height -->
-      <g transform="translate(64.1 0) scale(10.6 1) translate(-64.1 0)"><g clip-path="url(#tSlice)"><text x="61.5" y="42" font-size="24" class="b-name" aria-hidden="true">T</text></g></g>
+      <rect id="tBar" class="b-name" x="53.5" y="25" width="10" height="3" style="display:none"/>
+      <g id="tSliceG" transform="translate(64.1 0) scale(10.6 1) translate(-64.1 0)"><g clip-path="url(#tSlice)"><text x="61.5" y="42" font-size="24" class="b-name" aria-hidden="true">T</text></g></g>
       <text x="61.5" y="42" font-size="24" textLength="111" lengthAdjust="spacing" class="b-name" aria-hidden="true">TimeGrab</text>
     </svg>
   </div>
@@ -1859,6 +1860,35 @@ function applyTheme(t, save = true) {
   if (typeof buildAccentRow === 'function') buildAccentRow();
 }
 
+
+
+/* logo: measure the real T's crossbar from the loaded font and draw the bar to match it exactly */
+const BAR_PAD = 0;   // exact: the bar is the measured crossbar, no extra
+async function fitLogoBar() {
+  try {
+    if (document.fonts && document.fonts.load) await document.fonts.load('700 24px "Space Grotesk"', 'T');
+    const t = document.querySelector('.brand text.b-name:last-of-type'), bar = document.getElementById('tBar'), old = document.getElementById('tSliceG');
+    if (!t || !bar) return;
+    const cs = getComputedStyle(t), K = 16, fs = 24 * K;
+    const c = document.createElement('canvas'); c.width = 700; c.height = 700;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.fillStyle = '#000'; x.textBaseline = 'alphabetic';
+    const OX = 60, OY = 560; x.fillText('T', OX, OY);
+    const d = x.getImageData(0, 0, 700, 700).data, A = (px, py) => d[(py * 700 + px) * 4 + 3] > 127, AL = (px, py) => d[(py * 700 + px) * 4 + 3] / 255;
+    let x0 = -1;
+    for (let px = 0; px < 700 && x0 < 0; px++) for (let py = 0; py < 700; py++) if (A(px, py)) { x0 = px; break; }
+    if (x0 < 0) return;
+    const col = x0 + Math.round(K * 2); let y0 = -1, y1 = -1;
+    for (let py = 0; py < 700; py++) { if (A(col, py)) { if (y0 < 0) y0 = py; y1 = py; } else if (y0 >= 0) break; }
+    if (y0 < 0 || y1 - y0 < K || y1 - y0 > 6 * K) return;      // not a plausible crossbar: keep the old slice
+    const X = 61.5, left = X + (x0 - OX) / K, top = 42 - (OY - y0) / K, bot = 42 - (OY - (y1 + 1)) / K;   // measured at 16x, so edges are good to 1/16 of a unit
+    bar.setAttribute('x', 53.5); bar.setAttribute('width', (left + 2.5 - 53.5).toFixed(3));
+    bar.setAttribute('y', (top - BAR_PAD).toFixed(3)); bar.setAttribute('height', (bot - top + 2 * BAR_PAD).toFixed(3));
+    bar.style.display = ''; if (old) old.style.display = 'none';
+  } catch (e) {}
+}
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitLogoBar); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fitLogoBar); }
+window.addEventListener('DOMContentLoaded', fitLogoBar);
 
 /* ================= Accent color (saved separately for each look) ================= */
 const STORE_ACCENT = 'timegrab.accent.v1';
