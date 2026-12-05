@@ -806,6 +806,84 @@
   @media (pointer: coarse) { .ac-sw { width:44px; height:44px; } }
   html[data-theme="pro"] .ac-sw { border-color:#262A31; box-shadow:0 0 0 1px #4A515E; }
   html[data-theme="pro"] .ac-sw[aria-checked="true"] { box-shadow:0 0 0 2px #F2F4F7; }
+  /* ---------- confidence badges, category suggestions, Developer Mode sandbox ---------- */
+  :root { --ok:#2F6B4F; --warn:#B4452B; --warn-soft:rgba(180,69,43,.12); }
+  html[data-theme="pro"] { --ok:#6CC091; --warn:#F0A35E; --warn-soft:rgba(240,163,94,.14); }
+  .conf { display:inline-flex; align-items:center; gap:.3rem; font-family:var(--mono); font-weight:700; font-size:.72rem; letter-spacing:.03em; padding:.12rem .45rem; border:2px solid currentColor; line-height:1.2; white-space:nowrap; }
+  .conf-ok { color:var(--ok); }
+  .conf-low { color:var(--warn); background:var(--warn-soft); }
+  html[data-theme="pro"] .conf { border-width:1px; border-radius:999px; }
+  .conf-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; font-size:.72rem; color:var(--muted); }
+  .ev-row.needs-review { border-style:dashed; background:linear-gradient(var(--warn-soft), var(--warn-soft)), color-mix(in srgb, var(--field) 70%, transparent); }
+  .sug-bar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; padding:.6rem 1rem; border-bottom:2px solid var(--line); background:var(--accent-soft); }
+  .sug-bar[hidden] { display:none; }
+  .sug-lbl { font-family:var(--mono); font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .sug-chip { display:inline-flex; align-items:center; gap:.4rem; border:2px solid var(--line); background:var(--surface); color:var(--ink); padding:.3rem .65rem; font:700 .75rem var(--body); cursor:pointer; box-shadow:3px 3px 0 var(--hard); }
+  .sug-chip:hover { background:var(--accent); color:var(--accent-ink); }
+  .sug-chip small { font-weight:500; opacity:.75; }
+  html[data-theme="pro"] .sug-chip { border-width:1px; border-radius:999px; box-shadow:none; }
+  .stage-flag { margin:.25rem 0 0; font-size:.78rem; font-weight:600; color:var(--warn); }
+
+  .dev-switch { display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; padding:.5rem .1rem; background:none; border:0; color:var(--ink); font:600 .78rem var(--body); cursor:pointer; text-align:left; }
+  .dev-track { position:relative; flex:none; width:2.4rem; height:1.3rem; border:2px solid var(--line); background:var(--field); transition:background .15s; }
+  .dev-track::after { content:""; position:absolute; top:1px; left:1px; width:.85rem; height:.85rem; background:var(--ink); transition:transform .15s; }
+  .dev-switch[aria-checked="true"] .dev-track { background:var(--accent); }
+  .dev-switch[aria-checked="true"] .dev-track::after { transform:translateX(1.05rem); background:var(--accent-ink); }
+  html[data-theme="pro"] .dev-track { border-width:1px; border-radius:999px; }
+  html[data-theme="pro"] .dev-track::after { border-radius:50%; }
+
+  #devModal .sheet { max-width:78rem; height:min(92vh,60rem); box-shadow:4px 4px 0 #1A1A1A; }
+  html[data-theme="pro"] #devModal .sheet { box-shadow:0 24px 70px rgba(0,0,0,.55); }
+  #devModal .sheet-head { display:flex; align-items:center; gap:.75rem; }
+  #devModal h2 { font-family:var(--mono); }
+  .dev-tag { font-family:var(--mono); font-size:.65rem; font-weight:700; letter-spacing:.1em; padding:.1rem .4rem; border:2px solid var(--line); background:var(--accent); color:var(--accent-ink); }
+  .dev-wrap { flex:1; min-height:0; display:grid; grid-template-columns:19rem 1fr; }
+  @media (max-width:820px) { .dev-wrap { grid-template-columns:1fr; overflow:auto; } }
+  .dev-side { border-right:2px solid var(--line); padding:.9rem; display:flex; flex-direction:column; gap:.75rem; min-height:0; overflow:auto; }
+  .dev-main { padding:.9rem 1rem; overflow:auto; min-height:0; display:flex; flex-direction:column; gap:.8rem; }
+  .dev-drop { border:3px dashed var(--line); padding:1.1rem .8rem; text-align:center; font-weight:600; font-size:.82rem; cursor:pointer; background:rgba(255,255,255,.3); box-shadow:4px 4px 0 #1A1A1A; }
+  html[data-theme="pro"] .dev-drop { background:transparent; box-shadow:none; border-radius:12px; border-width:1.5px; }
+  .dev-drop.over, .dev-drop:focus-visible { background:var(--accent-soft); outline:none; }
+  .dev-drop small { display:block; margin-top:.25rem; font-weight:500; color:var(--muted); }
+  .dev-hist { display:grid; gap:.45rem; }
+  .dev-run { display:grid; grid-template-columns:3.2rem 1fr auto; gap:.55rem; align-items:center; padding:.4rem; border:2px solid var(--line); background:var(--field); text-align:left; cursor:pointer; color:var(--ink); width:100%; box-shadow:3px 3px 0 #1A1A1A; }
+  html[data-theme="pro"] .dev-run { box-shadow:none; border-width:1px; border-radius:8px; }
+  .dev-run[aria-current="true"] { background:var(--accent); color:var(--accent-ink); }
+  .dev-run img, .dev-run .ph { width:3.2rem; height:2.4rem; object-fit:cover; border:1px solid var(--line); background:var(--surface); display:block; }
+  .dev-run b { display:block; font-size:.76rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dev-run span.sm { font-size:.66rem; opacity:.75; font-family:var(--mono); }
+  .dev-stats { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; font-size:.78rem; }
+  .dev-stat { border:2px solid var(--line); padding:.3rem .6rem; background:var(--field); font-family:var(--mono); font-weight:700; box-shadow:3px 3px 0 #1A1A1A; }
+  html[data-theme="pro"] .dev-stat { box-shadow:none; border-width:1px; border-radius:8px; }
+  .dev-cols { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:1rem; align-items:start; }
+  @media (max-width:980px) { .dev-cols { grid-template-columns:1fr; } }
+  .dev-img { border:2px solid var(--line); background:var(--surface); box-shadow:4px 4px 0 #1A1A1A; padding:.35rem; position:sticky; top:0; }
+  html[data-theme="pro"] .dev-img { box-shadow:none; border-width:1px; border-radius:10px; }
+  .dev-img img { width:100%; display:block; }
+  .dev-tabs { display:flex; gap:.35rem; flex-wrap:wrap; }
+  .dev-tabs button { border:2px solid var(--line); background:var(--surface); color:var(--ink); padding:.3rem .7rem; font:700 .72rem var(--body); letter-spacing:.04em; cursor:pointer; }
+  .dev-tabs button[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); }
+  html[data-theme="pro"] .dev-tabs button { border-width:1px; border-radius:999px; }
+  .dev-table { width:100%; border-collapse:collapse; font-size:.78rem; }
+  .dev-table th { text-align:left; font:700 .66rem var(--mono); letter-spacing:.06em; text-transform:uppercase; padding:.3rem .4rem; border-bottom:2px solid var(--line); color:var(--muted); }
+  .dev-table td { padding:.4rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  .dev-table tr.low td { background:var(--warn-soft); }
+  .dev-table .mono, .dev-pre { font-family:var(--mono); }
+  .dev-pre { white-space:pre-wrap; word-break:break-word; font-size:.72rem; line-height:1.45; border:2px solid var(--line); padding:.6rem; background:var(--field); max-height:26rem; overflow:auto; margin:0; }
+  .dev-diff { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; }
+  @media (max-width:980px) { .dev-diff { grid-template-columns:1fr; } }
+  .dev-dif { font-size:.76rem; padding:.3rem 0; border-bottom:1px solid var(--line); }
+  .dev-dif del { color:var(--warn); text-decoration:line-through; } .dev-dif ins { color:var(--ok); font-weight:700; text-decoration:none; }
+  .dev-meter { display:grid; grid-template-columns:5.5rem 1fr 2.4rem; gap:.5rem; align-items:center; font-size:.7rem; font-family:var(--mono); }
+  .dev-meter i { display:block; height:.55rem; border:1px solid var(--line); background:var(--field); } .dev-meter i b { display:block; height:100%; background:var(--ok); }
+  .dev-meter i b.lo { background:var(--warn); }
+  .dev-card { border:2px solid var(--line); padding:.6rem .7rem; background:var(--field); display:grid; gap:.35rem; }
+  .dev-flag { display:flex; gap:.5rem; align-items:baseline; font-size:.76rem; padding:.25rem 0; border-bottom:1px solid var(--line); }
+  .dev-flag code { font:700 .64rem var(--mono); padding:.05rem .35rem; border:1px solid var(--warn); color:var(--warn); white-space:nowrap; }
+  .dev-mark { border:2px solid var(--line); background:var(--surface); color:var(--ink); padding:.1rem .4rem; font:700 .68rem var(--body); cursor:pointer; }
+  .dev-mark[aria-pressed="true"] { background:var(--warn); color:#fff; border-color:var(--warn); }
+  .dev-busy { font-family:var(--mono); font-size:.74rem; color:var(--muted); }
+  .dev-note { font-size:.72rem; color:var(--muted); margin:0; }
 </style>
 </head>
 <body>
@@ -914,6 +992,11 @@
         <p id="noteCount" class="tl-note"></p>
       </details>
     </section>
+    <section class="tl-sec">
+      <button id="devSwitch" class="dev-switch" type="button" role="switch" aria-checked="false"><span>Developer Mode</span><span class="dev-track" aria-hidden="true"></span></button>
+      <button id="devOpen" class="btn tl-wide" type="button" hidden><span>Open Parser Sandbox&hellip;</span></button>
+      <p class="tl-note">Test the screenshot reader in this browser: drop images, see what it extracts, export an error log.</p>
+    </section>
   </div>
 </aside>
 
@@ -970,11 +1053,44 @@
     <div class="sheet-head">
       <h2 id="stageTitle" class="text-lg font-semibold">Review before adding</h2>
       <p id="stageCount" class="text-sm" style="color:var(--muted)"></p>
+      <p id="stageFlag" class="stage-flag" hidden></p>
     </div>
+    <div id="stageSuggest" class="sug-bar" hidden></div>
     <div id="stageList" class="flex-1 space-y-3 overflow-y-auto p-4"></div>
     <div class="sheet-foot">
       <button id="stageCancel" class="btn">Cancel</button>
       <button id="stageConfirm" class="btn btn-primary">Add to Calendar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Developer Mode: Parser Testing Sandbox (everything runs in this page; results live in localStorage) -->
+<div id="devModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="devTitle" class="text-lg font-semibold">Parser Testing Sandbox</h2><span class="dev-tag">DEV</span>
+      <span style="flex:1"></span>
+      <button id="devClose" class="icon-btn" aria-label="Close the sandbox">&#10005;</button>
+    </div>
+    <div class="dev-wrap">
+      <div class="dev-side">
+        <div id="devDrop" class="dev-drop" tabindex="0" role="button" aria-label="Drop schedule screenshots here, or press Enter to choose files">
+          Drop schedule screenshots here<small>or click to choose. You can drop many at once, or paste an image (Ctrl/Cmd+V). A .txt file is read as an OCR dump.</small>
+        </div>
+        <input id="devFile" type="file" accept="image/*,.txt,text/plain" multiple hidden>
+        <label class="lbl" for="devToday">Pretend today is</label>
+        <input id="devToday" type="date" class="fld">
+        <p class="dev-note">Weekday-only dates ("Due Friday") resolve to the nearest upcoming one from this day. Set it to the week an old screenshot was taken.</p>
+        <div id="devBusy" class="dev-busy" role="status" aria-live="polite"></div>
+        <div class="lbl">Test history <span id="devCount"></span></div>
+        <div id="devHist" class="dev-hist"></div>
+      </div>
+      <div class="dev-main" id="devMain"></div>
+    </div>
+    <div class="sheet-foot">
+      <span id="devFootMsg" class="dev-note" style="margin-right:auto">Saved on this device only (localStorage).</span>
+      <button id="devClear" class="btn">Clear history</button>
+      <button id="devExport" class="btn btn-primary">Export Error Log (.json)</button>
     </div>
   </div>
 </div>
@@ -1047,6 +1163,1302 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" type="button">Undo</button><button id="toastClose" type="button" aria-label="Dismiss">&#10005;</button></div>
 
+<script>
+/* TGPARSER START */
+/* TimeGrab parser (browser bundle). Generated by tools/build-browser.mjs: edit lib/*.js, not this. */
+window.TGParser = (() => {
+'use strict';
+/* ===== time ===== */
+/* Time helpers: every time the parser outputs is a clean 12-hour string such as "5:00 PM". */
+const pad = (n) => String(n).padStart(2, '0');
+
+// minutes after midnight -> "5:00 PM"
+function fmt12(min) {
+  if (min == null || !Number.isFinite(min)) return null;
+  const h = Math.floor(min / 60) % 24, m = min % 60;
+  return `${h % 12 || 12}:${pad(m)} ${h >= 12 ? 'PM' : 'AM'}`;
+}
+const TIME12_RE = /^(?:1[0-2]|[1-9]):[0-5]\d (?:AM|PM)$/;
+
+// A time with no am/pm ("5", "5:00", "@ 5"): guess the half of the day. Returns minutes, or null.
+//   deadlines ("Due @ 5")  -> afternoon/evening for 1..11
+//   everything else        -> 7..11 morning, 12 noon, 1..6 afternoon
+function guessMeridiem(h, min, isDue) {
+  h = +h; min = min ? +min : 0;
+  if (h < 1 || h > 12 || min > 59) return null;
+  let hh;
+  if (h === 12) hh = 12;
+  else if (isDue) hh = h + 12;
+  else hh = h >= 7 ? h : h + 12;
+  return hh * 60 + min;
+}
+
+/* ===== rules ===== */
+// Browser rules: built-in defaults plus anything saved in localStorage ("timegrab.learned.v1", same shape as lib/learned-rules.json)
+const LEARNED_KEY = 'timegrab.learned.v1';
+// Words that appear in schedules and syllabi. Used to repair OCR typos ("Qiuz" -> "Quiz").
+// Only words close to one of these are ever changed, so names and course codes are left alone.
+const BUILTIN_VOCAB = `quiz exam test midterm final finals essay paper project report lab labs lecture class section seminar tutorial
+discussion recitation reading chapter chapters homework assignment assignments worksheet problem problems set sets review presentation
+presentations proposal draft outline submission submit meeting shift coverage training opening closing stocking register standup
+practice rehearsal appointment dentist doctor birthday dinner lunch breakfast gym party haircut flight trip hours office phase
+workshop studio capstone thesis defense orientation deadline discussion board response journal reflection portfolio group
+participation attendance midterms math calculus algebra physics chemistry biology history english statistics economics psychology
+programming computer science engineering writing spanish french german sociology philosophy anthropology geology astronomy
+band choir orchestra soccer basketball football volleyball tennis swim track coach team game match tournament`
+  .split(/\s+/).filter(Boolean);
+
+const BUILTIN = {
+  vocab: BUILTIN_VOCAB,
+  // Standalone UI words that sit beside titles in LMS screenshots but are not part of the title
+  noiseWords: ['submitted', 'unsubmitted', 'missing', 'graded', 'ungraded', 'excused', 'available', 'closed'],
+  // Extra patterns removed from a title. { source, flags }. Learned patterns are appended here.
+  titlePatterns: [
+    { source: '\\s*[-–—]?\\s*\\b\\d+(?:\\.\\d+)?\\s*(?:pts?|points?)\\b.*$', flags: 'i' },
+    { source: '\\s*\\((?:no|not)\\s+submitted\\)\\s*$', flags: 'i' },
+  ],
+  // Exact OCR confusions to repair: { from, to } (literal text, case sensitive)
+  ocrSubs: [],
+};
+
+
+let _rulesKey = null, _rulesVal = null;
+function readLearned() { try { return JSON.parse(localStorage.getItem(LEARNED_KEY) || '{}') || {}; } catch { return {}; } }
+function getRules() {
+  const raw = (() => { try { return localStorage.getItem(LEARNED_KEY) || ''; } catch { return ''; } })();
+  if (_rulesVal && raw === _rulesKey) return _rulesVal;
+  const l = readLearned();
+  _rulesVal = {
+    vocab: new Set([...BUILTIN.vocab, ...(l.vocab || [])].map((w) => String(w).toLowerCase())),
+    noiseWords: new Set([...BUILTIN.noiseWords, ...(l.noiseWords || [])].map((w) => String(w).toLowerCase())),
+    titlePatterns: [...BUILTIN.titlePatterns, ...(l.titlePatterns || [])].flatMap((p) => { try { return [new RegExp(p.source, p.flags || 'i')]; } catch { return []; } }),
+    ocrSubs: [...BUILTIN.ocrSubs, ...(l.ocrSubs || [])].filter((s) => s && s.from && typeof s.to === 'string'),
+    dateSubs: (l.dateSubs || []).filter((s) => s && s.from && typeof s.to === 'string'),
+  };
+  _rulesKey = raw;
+  return _rulesVal;
+}
+
+/* ===== keywords ===== */
+/* =========================================================
+   Dynamic keyword discovery.
+   Finds words, prefixes and course codes that repeat across a parsed
+   schedule but belong to no category yet, so the UI can offer
+   "Create category 'BIO 101'" in one click.
+   ========================================================= */
+const STOP = new Set(`the and for with from that this your you are was were will have has not but all any can per via due on at by to of in a an
+new old week day days today tomorrow due submit submitted points pts point class assignment assignments upcoming overdue none late
+mon tue wed thu fri sat sun monday tuesday wednesday thursday friday saturday sunday jan feb mar apr may jun jul aug sep oct nov dec
+january february march april june july august september october november december part page pages item items untitled shift`.split(/\s+/));
+// "shift" is a built-in Work keyword, but kept out of STOP-based suggestions only when a category already owns it (checked below).
+STOP.delete('shift');
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hasKeyword = (text, k) => new RegExp(`(?:^|[^a-z0-9])${escapeRe(k)}(?:s|es)?(?![a-z0-9])`).test(text.toLowerCase());
+
+function suggestCategories(events, categories, opts = {}) {
+  const minCount = opts.minCount ?? 3, max = opts.max ?? 3;
+  const owned = (kw) => categories.some((c) => (c.keywords || []).some((k) => k && (hasKeyword(kw, k) || hasKeyword(k, kw))) || c.name.toLowerCase() === kw.toLowerCase());
+
+  const cand = new Map();   // key (lowercase) -> { label, kind, items:Set }
+  const add = (key, label, kind, idx) => {
+    if (!cand.has(key)) cand.set(key, { label, kind, items: new Set() });
+    cand.get(key).items.add(idx);
+  };
+
+  events.forEach((e, idx) => {
+    const p = e.extendedProps || {};
+    const sources = [e.title, p.detail, p.meta].filter(Boolean);
+    const seen = new Set();
+    for (const text of sources) {
+      for (const m of text.matchAll(/\b([A-Za-z]{2,5})[\s-]?(\d{2,4}[A-Za-z]?)\b/g)) {            // course codes: BIO 101, CS-220
+        const prefix = m[1].toUpperCase();
+        if (STOP.has(prefix.toLowerCase()) || /^(?:PTS|AM|PM|DUE)$/.test(prefix)) continue;
+        if (m[1] !== m[1].toUpperCase() && m[1][0] !== m[1][0].toUpperCase()) continue;
+        const label = `${prefix} ${m[2].toUpperCase()}`;
+        if (!seen.has(label.toLowerCase())) { seen.add(label.toLowerCase()); add(label.toLowerCase(), label, 'course', idx); }
+      }
+    }
+    const first = (e.title || '').match(/^[A-Za-z][A-Za-z'-]{2,}/);                                 // prefix: "Band", "Coverage"
+    if (first && !STOP.has(first[0].toLowerCase()) && !seen.has(first[0].toLowerCase())) {
+      seen.add(first[0].toLowerCase()); add(first[0].toLowerCase(), first[0][0].toUpperCase() + first[0].slice(1).toLowerCase(), 'prefix', idx);
+    }
+    for (const text of sources) {
+      for (const w of text.matchAll(/\b[A-Za-z][A-Za-z'-]{3,}\b/g)) {                               // any recurring word
+        const k = w[0].toLowerCase();
+        if (STOP.has(k) || seen.has(k)) continue;
+        seen.add(k); add(k, w[0][0].toUpperCase() + w[0].slice(1).toLowerCase(), 'word', idx);
+      }
+    }
+  });
+
+  let list = [...cand.entries()]
+    .map(([key, c]) => ({ keyword: key, name: c.label, kind: c.kind, items: [...c.items].sort((a, b) => a - b) }))
+    .filter((c) => c.items.length >= minCount && !owned(c.keyword) && c.items.length < events.length);   // not everything: that is just the whole schedule
+
+  // Prefer course codes, then prefixes, then plain words; drop a word already covered by a code or prefix over the same items
+  const rank = { course: 0, prefix: 1, word: 2 };
+  list.sort((a, b) => b.items.length - a.items.length || rank[a.kind] - rank[b.kind] || a.keyword.localeCompare(b.keyword));
+  const out = [];
+  for (const c of list) {
+    const covered = out.some((o) => c.items.every((i) => o.items.includes(i)) && (o.keyword.includes(c.keyword) || c.items.length <= o.items.length) && o.items.length >= c.items.length);
+    if (covered) continue;
+    out.push({ ...c, examples: c.items.slice(0, 3).map((i) => events[i].title), count: c.items.length });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/* ===== parser ===== */
+/* TimeGrab schedule parser: pure functions, no OCR and no Express, so the server and the benchmark share one copy. */
+
+
+
+/* ===================== PARSER START ===================== */
+
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+const MONTH_RE = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)';
+const DOW_RE = '(Sun(?:day)?|Mon(?:day)?|Tue(?:s(?:day)?)?|Wed(?:nesday)?|Thu(?:r(?:s(?:day)?)?)?|Fri(?:day)?|Sat(?:urday)?)';
+const DOW_NAMES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+const fmtDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtDateTime = (d, min) => `${fmtDate(d)}T${pad(Math.floor(min / 60))}:${pad(min % 60)}:00`;
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dowIndex = (s) => DOW_NAMES.indexOf(s.slice(0, 3).toLowerCase());
+
+/* ---------- OCR text cleanup ---------- */
+function normalizeOcr(s) {
+  return s
+    .replace(/[\u2010-\u2015\u2212]/g, '-')         // fancy dashes -> "-"
+    .replace(/[|¦]/g, ' ')                           // stray table borders
+    .replace(/\b([ap])\.m\.?/gi, '$1m')              // a.m. -> am
+    .replace(/(\d)\s*:\s*(\d{2})/g, '$1:$2')         // "7 : 00" -> "7:00"
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Icons and bullets in front of a line get read as symbols or lone letters: "© Problem Set 11", "e Problem Set 11"
+function stripLeadIcons(text) {
+  return text.replace(/^(?:[^A-Za-z0-9(\[]+\s*)+/, '').replace(/^[eEoO0]\s+(?=[A-Z])/, '').trim();
+}
+function dropLeadIcons(words) {
+  const w = words.slice();
+  while (w.length > 1 && /^[^A-Za-z0-9(\[]+$/.test(w[0].text)) w.shift();
+  if (w.length > 1 && /^[eEoO0]$/.test(w[0].text) && /^[A-Z]/.test(w[1].text)) w.shift();
+  return w;
+}
+
+/* ---------- Dates ---------- */
+const DATE_PATTERNS = [
+  { re: () => /\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g, read: (m) => ({ year: +m[1], month: +m[2], day: +m[3] }) },
+  { re: () => /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/g,
+    read: (m) => ({ year: m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : null, month: +m[1], day: +m[2] }) },
+  { re: () => new RegExp(`\\b${MONTH_RE}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?\\b`, 'gi'),
+    read: (m) => ({ year: m[3] ? +m[3] : null, month: MONTHS[m[1].slice(0, 3).toLowerCase()], day: +m[2] }) },
+  { re: () => new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+${MONTH_RE}\\.?(?:,?\\s+(\\d{4}))?\\b`, 'gi'),
+    read: (m) => ({ year: m[3] ? +m[3] : null, month: MONTHS[m[2].slice(0, 3).toLowerCase()], day: +m[1] }) },
+];
+
+function isRealDate(y, m, d) {
+  const dt = new Date(y, m - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+
+// All valid, non-overlapping dates in `text`, left to right. year may be null.
+function allDates(text) {
+  const found = [];
+  for (const { re, read } of DATE_PATTERNS) {
+    for (const m of text.matchAll(re())) {
+      const d = read(m);
+      if (d.month < 1 || d.month > 12 || !isRealDate(d.year ?? 2024, d.month, d.day)) continue;
+      found.push({ index: m.index, length: m[0].length, ...d });
+    }
+  }
+  found.sort((a, b) => a.index - b.index || b.length - a.length);
+  const kept = [];
+  for (const f of found) {
+    const last = kept[kept.length - 1];
+    if (!last || f.index >= last.index + last.length) kept.push(f);
+  }
+  return kept;
+}
+
+// No year on screen: pick the year that puts the date closest to "today" (not far in the past)
+function inferYear(month, day, today) {
+  let y = today.getFullYear();
+  if (new Date(y, month - 1, day) < addDays(today, -180)) y += 1;
+  return y;
+}
+
+function resolveDate(d, ctx) {
+  const year = d.year ?? ctx.weekYear ?? inferYear(d.month, d.day, ctx.today);
+  return isRealDate(year, d.month, d.day) ? new Date(year, d.month - 1, d.day) : null;
+}
+
+// Replace matched spans with a marker so their digits can't be mistaken for times
+function maskSpans(text, spans) {
+  let out = text;
+  for (const s of spans) out = out.slice(0, s.index) + '\u0001'.repeat(s.length) + out.slice(s.index + s.length);
+  return out;
+}
+
+/* ---------- Times ---------- */
+// Range: "9-5pm", "07:00 am - 10:00 am", "22:00-06:00".  Single: "5pm", "17:00", "5:00 PM", "@ 5", "at 5", "noon".
+const RANGE_RE = () => /(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|to)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/gi;
+const SINGLE_RE = () => /(?:(?:@|\bat\b)\s*)?\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b|(?:(?:@|\bat\b)\s*)?\b(\d{1,2}):(\d{2})\b|(?:@|\bat\b)\s*(\d{1,2})\b(?!\s*(?::|\/|-\s*\d|th\b|st\b|nd\b|rd\b|am\b|pm\b))|\b(noon|midnight)\b/gi;
+
+function toMinutes(h, min, mer) {
+  h = +h; min = min ? +min : 0;
+  if (mer) {
+    if (h < 1 || h > 12) return null;
+    h = (h % 12) + (mer.toLowerCase() === 'pm' ? 12 : 0);
+  }
+  return h > 23 || min > 59 ? null : h * 60 + min;
+}
+
+// One clock reading -> { min, how }.  how: 'ampm' (said so), '24h' (17:00, 07:30) or 'guess' (a bare 5 or 5:00, half of the day inferred)
+function clock(hRaw, mi, mer, isDue) {
+  if (mer && String(hRaw) === '1' && mi === '59') hRaw = '11';   // OCR drops a digit from "11:59" far more often than anyone sets a 1:59 deadline
+  if (mer) { const min = toMinutes(hRaw, mi, mer); return min === null ? null : { min, how: 'ampm' }; }
+  const h = +hRaw, m = mi ? +mi : 0;
+  if (m > 59) return null;
+  if (h === 0 || h >= 13 || (hRaw.length === 2 && hRaw[0] === '0')) return h > 23 ? null : { min: h * 60 + m, how: '24h' };
+  const min = guessMeridiem(h, m, isDue);
+  return min === null ? null : { min, how: 'guess' };
+}
+
+// Every time range in `text`
+function findRanges(text, isDue = false) {
+  const out = [];
+  for (const m of text.matchAll(RANGE_RE())) {
+    const [, h1, mi1, mer1, h2, mi2, mer2] = m;
+    if (!(mi1 || mi2 || mer1 || mer2)) continue;                // plain "3-4" is not a time
+    const a = clock(h1, mi1, mer1 || mer2, isDue), b = clock(h2, mi2, mer2 || mer1, isDue);
+    if (!a || !b) continue;
+    let startMin = a.min, endMin = b.min;
+    if (!mer1 && mer2 && startMin >= endMin) startMin = toMinutes(h1, mi1, 'am');            // "9-5pm"
+    if (a.how === 'guess' && b.how === 'guess' && endMin <= startMin && endMin + 720 < 1440) endMin += 720;   // "11:00-1:00"
+    if (startMin === null) continue;
+    out.push({ index: m.index, length: m[0].length, startMin, endMin, how: a.how === 'guess' || b.how === 'guess' ? 'guess' : a.how });
+  }
+  return out;
+}
+
+function findSingle(text, isDue = false) {
+  for (const m of text.matchAll(SINGLE_RE())) {
+    let c = null;
+    if (m[1]) c = clock(m[1], m[2], m[3], isDue);
+    else if (m[4]) c = clock(m[4], m[5], null, isDue);
+    else if (m[6]) c = clock(m[6], null, null, isDue);
+    else if (m[8]) c = { min: /noon/i.test(m[8]) ? 720 : 0, how: 'ampm' };
+    if (c) return { index: m.index, length: m[0].length, startMin: c.min, endMin: null, how: c.how };
+  }
+  return null;
+}
+
+/* ---------- Titles and categories ---------- */
+function cleanTitle(s) {
+  return s
+    .replace(/\u0001/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s:,\-–—|@•*.()\[\]]+/, '')
+    .replace(/(?:[\s:,\-–—|@(]+|\b(?:due|on|by|at|from|for)\b\s*)+$/i, '')
+    .trim();
+}
+
+// Assignment titles: remove icon debris and stray characters.
+//   "B Lecture 18 ( )"  -> "Lecture 18"        (empty brackets go; a readable "(10/29)" is kept and tidied)
+//   "» Assignment 5"    -> "Assignment 5"
+//   "E) Problem Set 11" -> "Problem Set 11"
+function cleanAssignmentTitle(raw) {
+  let t = String(raw).replace(/\u0001/g, ' ');
+  t = t.replace(/\(\s*([^()]*?)\s*\)/g, (_, inner) => (inner.trim() ? `(${inner.trim()})` : ''));   // "( 10/29 )" -> "(10/29)", "( )" -> nothing
+  t = t.replace(/\(\s*$/, '').replace(/^\s*\)/, '');                                               // a lone dangling bracket
+  let prev;
+  do {
+    prev = t;
+    t = t.replace(/^[^A-Za-z0-9(]+/, '');                                       // » © • ~ and other leading symbols
+    t = t.replace(/^[A-Za-z0-9][)\].:]\s+/, '');                               // "E) Lecture", "B. Lecture"
+    t = t.replace(/^(?![AaIi]\s)[A-Za-z0]\s+(?=[A-Z(])/, '');                  // a lone character: "B Lecture 18" ("A" and "I" are real words)
+  } while (t !== prev);
+  return t.replace(/\s+/g, ' ').replace(/[\s:;,|•\-–—]+$/, '').trim();
+}
+
+/* ---------- Strict title cleaning ----------
+   "M@th_256**Quiz!!"  -> "Math 256 Quiz"
+   "Qiuz 3 (due)"       -> "Quiz 3"
+   Output keeps only the title as written in the schedule: letters, numbers and ordinary punctuation. */
+const WEIRD_RE = /[^A-Za-z0-9\s\-–:&'()\/.,#+%]/g;
+const LEET_SYM = { '@': 'a', '$': 's', '!': 'i', '¡': 'i' };
+const LEET_DIGIT = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b' };
+
+// distance exactly 1 between a and b? returns 'swap' | 'sub' | 'ins' | 'del' | null
+function nearKind(a, b) {
+  if (a === b) return null;
+  const la = a.length, lb = b.length;
+  if (la === lb) {
+    const d = []; for (let i = 0; i < la; i++) if (a[i] !== b[i]) d.push(i);
+    if (d.length === 1) return 'sub';
+    if (d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return 'swap';
+    return null;
+  }
+  if (Math.abs(la - lb) !== 1) return null;
+  const [l, sh] = la > lb ? [a, b] : [b, a];
+  for (let i = 0; i < l.length; i++) if (l.slice(0, i) + l.slice(i + 1) === sh) return la > lb ? 'ins' : 'del';
+  return null;
+}
+
+const baseWord = (w) => w.replace(/(?:es|s)$/, '');
+function repairWord(word, vocab) {
+  const lw = word.toLowerCase();
+  if (vocab.has(lw) || vocab.has(baseWord(lw))) return null;
+  if (!/^[A-Za-z]+$/.test(word) || word.length < 4 || word === word.toUpperCase()) return null;
+  const hits = new Set();
+  for (const v of vocab) {
+    if (Math.abs(v.length - lw.length) > 1 || v.length < 4) continue;
+    for (const cand of [lw, baseWord(lw)]) {
+      const k = nearKind(cand, v);
+      if (!k) continue;
+      if (word.length <= 5 && k !== 'swap') continue;               // short words: only a swapped pair ("Qiuz"), so "Text" never becomes "Test"
+      hits.add(v + (cand === lw ? '' : (lw.endsWith('es') ? 'es' : 's')));
+    }
+  }
+  if (hits.size !== 1) return null;                                    // ambiguous: leave it
+  const fixed = [...hits][0];
+  return word[0] === word[0].toUpperCase() ? fixed[0].toUpperCase() + fixed.slice(1) : fixed;
+}
+
+function strictTitle(raw) {
+  const rules = getRules();
+  let t = String(raw ?? '').replace(/\u0001/g, ' ').normalize('NFKC').replace(/[​-‍﻿]/g, '').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"');
+  let weird = 0, fixed = 0;
+  for (const s of rules.ocrSubs) if (t.includes(s.from)) { t = t.split(s.from).join(s.to); fixed++; }
+  t = t.replace(/[_~^\\<>{}=|*]+/g, () => { weird++; return ' '; });
+
+  // symbols standing in for letters inside a word, and digits that make a known word ("Ma7h" -> "Math")
+  t = t.split(/(\s+)/).map((tok) => {
+    if (!/[A-Za-z]/.test(tok)) return tok;
+    let out = tok.replace(/(?<=[A-Za-z])[@$!¡](?=[A-Za-z])/g, (c) => { fixed++; return LEET_SYM[c]; })
+                 .replace(/^[@$!¡]+(?=[A-Za-z]{2})/, () => { weird++; return ''; });
+    const inner = out.match(/^([A-Za-z]*)([0-9])([A-Za-z]+)$/) || out.match(/^([A-Za-z]+)([0-9])([A-Za-z]*)$/);
+    if (inner && (inner[1] || inner[3]) && LEET_DIGIT[inner[2]] && (inner[1] + inner[3]).length >= 3) {
+      const cand = inner[1] + LEET_DIGIT[inner[2]] + inner[3];
+      const alt = inner[2] === '1' ? inner[1] + 'l' + inner[3] : null;
+      for (const c of [cand, alt]) if (c && (rules.vocab.has(c.toLowerCase()) || rules.vocab.has(baseWord(c.toLowerCase())))) { out = c[0] === tok[0] && tok[0] === tok[0].toUpperCase() ? c : c; fixed++; break; }
+    }
+    return out;
+  }).join('');
+
+  t = t.replace(WEIRD_RE, () => { weird++; return ' '; });
+  for (const re of rules.titlePatterns) t = t.replace(re, '');
+  t = t.replace(/\s+/g, ' ').trim();
+
+  // standalone UI words at the end ("... Submitted")
+  const toks = t.split(' ');
+  while (toks.length > 1 && rules.noiseWords.has(toks[toks.length - 1].toLowerCase().replace(/\W+$/, ''))) toks.pop();
+  t = toks.join(' ');
+
+  t = t.replace(/([.,:;\-–])\1+/g, '$1').replace(/\(\s*\)/g, ' ');       // "..", "--", empty brackets
+  const open = (t.match(/\(/g) || []).length, close = (t.match(/\)/g) || []).length;
+  if (open > close) t = t.replace(/\((?![^(]*\))/, '');                // an unmatched bracket is OCR debris
+  else if (close > open) t = t.replace(/\)(?![^)]*\()/, '');
+  t = t.replace(/^[\s:;,.!?\-–/]+|[\s:;,!?\-–/]+$/g, '');               // leading/trailing punctuation
+  // checkbox/icon debris glued to the front of a title: "tC Problem Set", "cj Quiz 5", "E Problem Set"
+  t = t.replace(/^\s*(?:[a-z][A-Za-z]?|[A-Z][a-z]|[B-DF-HJ-Z]|E)\s+(?=[A-Z][a-z]{2,})/, (m) => (/^\s*(?:to|an|in|on|of|at|by|no|go|do|be|it|is|as|if|or|my|we|me|up|so|To|An|In|On|Of|At|By|No|Go|Do|Be|It|Is|As|If|Or|My|We|Me|Up|So)\s+$/.test(m) ? m : (weird++, '')));
+  t = t.replace(/^(?:P[MNlI1]{1,2}|A[MN])\s+(?=[A-Z][a-z]{2,})/, () => { weird++; return ''; });   // tail of a clipped "PM" that landed in the title
+
+  t = t.replace(/[A-Za-z]+/g, (w) => { const f = repairWord(w, rules.vocab); if (f) { fixed++; return f; } return w; });
+  t = t.replace(/\s+/g, ' ').replace(/\s+([,.:;)])/g, '$1').trim().replace(/\.$/, '');
+  return { text: t, weird, fixed };
+}
+
+/* ---------- Categories ---------- */
+// Defaults used when the page does not send its own list. The page sends the user's
+// categories (names, colors, keywords) with every upload, so custom ones work too.
+const DEFAULT_CATEGORIES = [
+  { name: 'Work', color: '#2f6b4f', keywords: ['shift', 'coverage', 'training', 'on call', 'on-call', 'opening', 'closing', 'stocking', 'register', 'meeting', 'standup'] },
+  { name: 'School', color: '#3f7cac', keywords: ['lecture', 'class', 'exam', 'midterm', 'final', 'seminar', 'section', 'office hours', 'tutorial', 'discussion', 'recitation'] },
+  { name: 'Homework', color: '#c2553f', keywords: ['assignment', 'homework', 'hw', 'problem set', 'pset', 'essay', 'paper', 'project', 'reading', 'lab report', 'worksheet', 'submission', 'submit', 'quiz', 'due'] },
+  { name: 'Personal', color: '#b8923a', keywords: ['dentist', 'doctor', 'appointment', 'birthday', 'dinner', 'lunch', 'gym', 'party', 'haircut', 'flight', 'vet', 'trip'] },
+];
+
+// Validate whatever the client sent (never trust it blindly)
+function normalizeCategories(raw) {
+  if (!Array.isArray(raw)) return DEFAULT_CATEGORIES;
+  const seen = new Set();
+  const out = [];
+  for (const c of raw.slice(0, 50)) {
+    const name = String(c?.name ?? '').trim().slice(0, 40);
+    if (!name || seen.has(name.toLowerCase())) continue;
+    seen.add(name.toLowerCase());
+    out.push({
+      name,
+      color: /^#[0-9a-f]{6}$/i.test(c?.color) ? c.color : '#64748b',
+      keywords: (Array.isArray(c?.keywords) ? c.keywords : []).slice(0, 100)
+        .map((k) => String(k).trim().toLowerCase().slice(0, 50)).filter(Boolean),
+    });
+  }
+  return out.length ? out : DEFAULT_CATEGORIES;
+}
+
+
+// Score each category by how many of its keywords appear (whole words, plurals allowed).
+// Highest score wins; ties go to the category listed first. No match -> a sensible default.
+function categorize(text, mode, cats) {
+  const t = text.toLowerCase();
+  let best = null, bestScore = 0;
+  for (const c of cats) {
+    let score = 0;
+    for (const k of c.keywords) {
+      if (new RegExp(`(?:^|[^a-z0-9])${escapeRe(k)}(?:s|es)?(?![a-z0-9])`).test(t)) score++;
+    }
+    if (score > bestScore) { best = c; bestScore = score; }
+  }
+  if (best) return { category: best.name, confident: true, hits: bestScore };
+
+  const prefer = mode === 'grid' ? 'work' : mode === 'list' ? 'homework' : 'personal';
+  const fallback = cats.find((c) => c.name.toLowerCase() === prefer) || cats[0];
+  return { category: fallback.name, confident: false, hits: 0 };
+}
+
+/* ---------- Confidence ----------
+   Every item gets a 0-100 score from three parts:
+     text clarity (40%)    OCR confidence of its words, minus symbols stripped or typos repaired in the title
+     date and time (35%)   how sure the date and time are (written in full, inferred year, weekday resolved, guessed am/pm)
+     keyword match (25%)   how strongly the title matched a category (no match at all = a guess)
+   Anything under REVIEW_THRESHOLD is flagged so the user checks it before it is added. */
+const REVIEW_THRESHOLD = 90;
+const clamp = (n, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
+const DATE_SCORE = { full: 100, header: 97, column: 98, 'inferred-year': 96, span: 94, weekday: 90, 'column-noweek': 86 };
+const TIME_SCORE = { ampm: 100, '24h': 100, guess: 80, 'none-assignment': 96, 'none-event': 82 };
+
+// Words OCR mangled: runs of one letter ("Readingggul"), mixed case inside a word ("WVOrKSneeEs"), long words with no vowel
+function garbled(title) {
+  return title.split(/\s+/).some((w) => {
+    const letters = w.replace(/[^A-Za-z]/g, '');
+    if (letters.length < 4) return false;
+    if (/([A-Za-z])\1\1/i.test(letters)) return true;
+    if ((letters.match(/[a-z](?=[A-Z])/g) || []).length >= 2) return true;
+    if (letters.length >= 6 && !/[aeiouyAEIOUY]/.test(letters)) return true;
+    return false;
+  });
+}
+
+function scoreEvent(q) {
+  const reasons = [];
+  let text = q.ocrConf == null ? 97 : clamp(q.ocrConf + 8);
+  if (q.ocrConf != null && q.ocrConf + 8 < 90) reasons.push(`Low OCR confidence (${Math.round(q.ocrConf)}%)`);
+  if (q.weird) { text -= Math.min(12, q.weird * 2); reasons.push(`Removed ${q.weird} stray symbol${q.weird === 1 ? '' : 's'} from the title`); }
+  if (q.fixed) { text -= Math.min(15, q.fixed * 5); reasons.push('Repaired an OCR typo in the title'); }
+  if (q.untitled) { text -= 45; reasons.push('No readable title'); }
+  else if ((q.title.match(/[A-Za-z]/g) || []).length < 3) { text -= 25; reasons.push('Title is very short'); }
+  if (q.descLike) { text -= 8; reasons.push('Title reads like a description'); }
+  if (garbled(q.title)) { text -= 25; reasons.push('Title looks garbled by OCR'); }
+
+  const dateS = DATE_SCORE[q.dateHow] ?? 90;
+  const timeKey = q.startMin == null ? (q.assignment ? 'none-assignment' : 'none-event') : q.timeHow;
+  const timeS = TIME_SCORE[timeKey] ?? 90;
+  if (q.dateHow === 'weekday') reasons.push('Only a weekday was listed: used the nearest upcoming one');
+  if (q.dateHow === 'column-noweek') reasons.push('No week range found: matched the column to a date near today');
+  if (timeKey === 'guess') reasons.push('No AM/PM listed: guessed from context');
+  if (timeKey === 'none-event') reasons.push('No time listed');
+  const dt = 0.6 * dateS + 0.4 * timeS;
+
+  let match = q.matchStrength ?? (q.hits >= 2 ? 100 : q.hits === 1 ? 94 : 50);
+  if (match < 60) reasons.push('Category is a guess: no keyword matched');
+
+  const total = Math.round(clamp(0.4 * clamp(text) + 0.35 * dt + 0.25 * match));
+  return { score: total, parts: { text: Math.round(clamp(text)), datetime: Math.round(dt), match: Math.round(match) }, reasons };
+}
+
+// matchText = the wording keywords are matched against (title plus "Due ..." text etc.)
+// Every item lands on a day's task stack (no time listed) or on a time slot. There is no all-day bucket.
+function makeEvent({ title, rawTitle, date, startMin, endMin, mode, ctx, matchText, force, isDue = false, dateHow = 'full', timeHow = 'ampm', ocrConf = null, detail = null, meta = null, flags = [], matchStrength, descLike = false, spanId = null }) {
+  const t = strictTitle(rawTitle ?? title);
+  const clean = t.text || '';
+  const forced = force && ctx.categories.find((c) => c.name.toLowerCase() === force.toLowerCase());
+  const cat = forced ? { category: forced.name, confident: true, hits: 1 } : categorize(matchText || clean || title, mode, ctx.categories);
+  const color = ctx.categories.find((c) => c.name === cat.category)?.color || '#64748b';
+
+  const timed = startMin != null;
+  const assignment = Boolean(isDue) || !timed;
+  const defaultMin = assignment ? 17 * 60 : 9 * 60;                       // no time listed: due at 5:00 PM (task stack), events 9:00 AM
+  const at = timed ? startMin : defaultMin;
+  const start = fmtDateTime(date, at);
+  let end = null;
+  if (timed && endMin != null && !assignment) end = endMin <= startMin ? fmtDateTime(addDays(date, 1), endMin) : fmtDateTime(date, endMin);
+
+  const q = scoreEvent({ title: clean, ocrConf, weird: t.weird, fixed: t.fixed, untitled: !clean, descLike, dateHow, timeHow, startMin, assignment, hits: cat.hits, matchStrength });
+  const ep = {
+    category: cat.category, confident: cat.confident, kind: assignment ? 'assignment' : 'event',
+    confidence: q.score, needsReview: q.score < REVIEW_THRESHOLD, confidenceParts: q.parts, reasons: q.reasons,
+    time12: fmt12(at), endTime12: end ? fmt12(endMin) : null,
+    slot: timed ? 'time-slot' : 'task-stack', defaultTime: !timed,
+  };
+  if (rawTitle != null && String(rawTitle) !== clean) ep.rawTitle = String(rawTitle);
+  if (detail) ep.detail = detail;
+  if (meta) ep.meta = meta;
+  if (flags.length) ep.flags = flags;
+  if (spanId) ep.spanId = spanId;
+  return {
+    title: clean || 'Untitled event', start, end, allDay: false,
+    backgroundColor: color, borderColor: color, textColor: '#ffffff',
+    extendedProps: ep,
+  };
+}
+
+/* ---------- Line objects (words with positions, or plain text) ---------- */
+// Build { text, offsets, words, y0, y1 } so regex matches can be traced back to word positions
+function buildLine(words) {
+  let text = '';
+  const offsets = words.map((w) => {
+    const start = text.length;
+    text += (text ? ' ' : '') + w.text;
+    return { start: text.length - w.text.length, end: text.length };
+  });
+  return {
+    text, offsets, words,
+    y0: Math.min(...words.map((w) => w.y0)), y1: Math.max(...words.map((w) => w.y1)),
+  };
+}
+
+function linesFromText(raw) {
+  return String(raw).split(/\r?\n/).map((l) => stripLeadIcons(normalizeOcr(l))).filter(Boolean)
+    .map((text) => ({ text, offsets: [], words: [], y0: 0, y1: 0 }));
+}
+
+// Words that overlap the character span [from, to) of a line
+function wordsInSpan(line, from, to) {
+  return line.words.filter((_, i) => line.offsets[i].start < to && line.offsets[i].end > from);
+}
+
+/* ---------- GRID layout ---------- */
+function findWeekRange(text, ctx) {
+  const ds = allDates(text);
+  for (let i = 0; i < ds.length - 1; i++) {
+    const a = ds[i], b = ds[i + 1];
+    if (!/^\s*(?:-|to|through)\s*$/i.test(text.slice(a.index + a.length, b.index))) continue;
+    const yb = b.year ?? a.year ?? inferYear(b.month, b.day, ctx.today);
+    const ya = a.year ?? (a.month > b.month ? yb - 1 : yb);
+    if (!isRealDate(ya, a.month, a.day) || !isRealDate(yb, b.month, b.day)) continue;
+    const start = new Date(ya, a.month - 1, a.day), end = new Date(yb, b.month - 1, b.day);
+    const span = Math.round((end - start) / 86400000);
+    if (span >= 0 && span <= 13) return { start, end };
+  }
+  // "Nov 2 - 8, 2026"
+  const m = new RegExp(`${MONTH_RE}\\.?\\s+(\\d{1,2})\\s*-\\s*(\\d{1,2})(?:,?\\s*(\\d{4}))?`, 'i').exec(text);
+  if (m) {
+    const mo = MONTHS[m[1].slice(0, 3).toLowerCase()];
+    const y = m[4] ? +m[4] : inferYear(mo, +m[2], ctx.today);
+    if (isRealDate(y, mo, +m[2]) && isRealDate(y, mo, +m[3])) return { start: new Date(y, mo - 1, +m[2]), end: new Date(y, mo - 1, +m[3]) };
+  }
+  return null;
+}
+
+// "Tue 3" + week range -> the exact date in that week
+function dateForColumn(dow, dayNum, week, ctx) {
+  if (week) {
+    const span = Math.round((week.end - week.start) / 86400000);
+    const days = Array.from({ length: span + 1 }, (_, i) => addDays(week.start, i));
+    return days.find((d) => d.getDay() === dow && d.getDate() === dayNum)
+        || days.find((d) => d.getDay() === dow)               // the number was misread: trust the weekday
+        || null;
+  }
+  // No range on screen: search around today for that weekday + day number
+  for (let off = -45; off <= 90; off++) {
+    const d = addDays(ctx.today, off);
+    if (d.getDay() === dow && d.getDate() === dayNum) return d;
+  }
+  return null;
+}
+
+// Tesseract often puts each column header ("Tue 3") in its own line, or stacks the weekday over the number.
+// So look for weekday + number pairs across ALL lines, then keep the row of them that sits at one height.
+function findDayHeaders(lines) {
+  const hdrRe = () => new RegExp(`\\b${DOW_RE}\\.?\\s*,?\\s*(\\d{1,2})\\b`, 'gi');
+  const mid = (a, b) => (a + b) / 2;
+  const found = [];
+
+  for (const line of lines) {                                   // "Tue 3" inside one OCR line
+    if (!line.words.length) continue;
+    for (const m of line.text.matchAll(hdrRe())) {
+      const ws = wordsInSpan(line, m.index, m.index + m[0].length);
+      const num = +m[2];
+      if (!ws.length || num < 1 || num > 31) continue;
+      found.push({
+        dow: dowIndex(m[1]), num,
+        x: mid(Math.min(...ws.map((w) => w.x0)), Math.max(...ws.map((w) => w.x1))),
+        y: mid(Math.min(...ws.map((w) => w.y0)), Math.max(...ws.map((w) => w.y1))),
+        y1: Math.max(...ws.map((w) => w.y1)),
+      });
+    }
+  }
+
+  const words = lines.flatMap((l) => l.words);
+  const heights = words.map((w) => w.y1 - w.y0).filter((h) => h > 0).sort((a, b) => a - b);
+  const H = heights.length ? heights[Math.floor(heights.length / 2)] : 20;
+  const dowWord = new RegExp(`^${DOW_RE}\\.?,?$`, 'i');
+
+  for (const w of words.filter((x) => dowWord.test(x.text))) {   // weekday with its number underneath
+    const wx = mid(w.x0, w.x1), dow = dowIndex(w.text);
+    if (found.some((f) => f.dow === dow && Math.abs(f.x - wx) < Math.max(40, w.x1 - w.x0))) continue;
+    let best = null, bestScore = Infinity;
+    for (const n of words) {
+      if (!/^\d{1,2}$/.test(n.text) || +n.text < 1 || +n.text > 31) continue;
+      const dy = n.y0 - w.y1, dx = Math.abs(mid(n.x0, n.x1) - wx);
+      if (dy < -H * 0.4 || dy > H * 2.5 || dx > Math.max(30, w.x1 - w.x0)) continue;
+      if (dx + dy < bestScore) { bestScore = dx + dy; best = n; }
+    }
+    if (best) found.push({ dow, num: +best.text, x: mid(wx, mid(best.x0, best.x1)), y: mid(w.y0, best.y1), y1: best.y1 });
+  }
+
+  // group into rows by height, then take the row with the most different weekdays (at least 3)
+  found.sort((a, b) => a.y - b.y);
+  const tol = Math.max(14, H * 1.3);
+  const rows = [];
+  for (const f of found) {
+    const r = rows[rows.length - 1];
+    if (r && f.y - r.y <= tol) { r.items.push(f); r.y = r.items.reduce((t, i) => t + i.y, 0) / r.items.length; }
+    else rows.push({ y: f.y, items: [f] });
+  }
+  let best = null;
+  for (const r of rows) {
+    const byDow = new Map();
+    for (const f of r.items.sort((a, b) => a.x - b.x)) if (!byDow.has(f.dow)) byDow.set(f.dow, f);
+    if (byDow.size >= 3 && (!best || byDow.size > best.members.length)) {
+      const members = [...byDow.values()].sort((a, b) => a.x - b.x);
+      best = { members, bottom: Math.max(...members.map((m) => m.y1)) };
+    }
+  }
+  return best;
+}
+
+function parseGrid(lines, ctx) {
+  const header = findDayHeaders(lines);
+  if (!header) return null;
+  const week = lines.map((l) => findWeekRange(l.text, ctx)).find(Boolean) || null;
+  ctx.weekStart = week ? week.start : null;
+
+  // One column per header ("Tue 3"), matched to its real date through the week range
+  const columns = [];
+  for (const h of header.members) {
+    const date = dateForColumn(h.dow, h.num, week, ctx);
+    if (date && !columns.some((c) => fmtDate(c.date) === fmtDate(date))) columns.push({ x: h.x, date, label: `${DOW_NAMES[h.dow]} ${h.num}` });
+  }
+  if (columns.length < 3) return null;
+  columns.sort((a, b) => a.x - b.x);
+
+  // Each column owns the x-range halfway to its neighbours. A shift belongs to the column it overlaps most.
+  const gaps = columns.slice(1).map((c, i) => c.x - columns[i].x).sort((a, b) => a - b);
+  const gap = gaps[Math.floor(gaps.length / 2)] || 150;
+  columns.forEach((c, i) => {
+    c.left = i ? (columns[i - 1].x + c.x) / 2 : c.x - gap / 2;
+    c.right = i < columns.length - 1 ? (c.x + columns[i + 1].x) / 2 : c.x + gap / 2;
+  });
+  const nearest = (x) => columns.reduce((best, c) => (Math.abs(c.x - x) < Math.abs(best.x - x) ? c : best));
+  const colForRange = (x0, x1) => {
+    let best = null, most = 0;
+    for (const c of columns) {
+      const overlap = Math.min(x1, c.right) - Math.max(x0, c.left);
+      if (overlap > most) { most = overlap; best = c; }
+    }
+    return best || nearest((x0 + x1) / 2);
+  };
+
+  // Coloured shift blocks (green / orange) found in the image, kept if they sit below the header and fit a column
+  const blocks = (ctx.blocks || []).filter((b) => b.y0 >= header.bottom - 3 && b.x1 - b.x0 <= gap * 1.8);
+  // The block a piece of text belongs to: it must sit at that height and overlap the block sideways (the most overlap wins)
+  const blockFor = (x0, x1, y) => {
+    let best = null, most = 0;
+    for (const b of blocks) {
+      if (y < b.y0 - 3 || y > b.y1 + 3) continue;
+      const overlap = Math.min(x1, b.x1) - Math.max(x0, b.x0);
+      if (overlap > most) { most = overlap; best = b; }
+    }
+    return best;
+  };
+
+  ctx.debug.grid = {
+    week: week && { start: fmtDate(week.start), end: fmtDate(week.end) },
+    columns: columns.map((c) => ({ label: c.label, date: fmtDate(c.date), x: Math.round(c.x), range: [Math.round(c.left), Math.round(c.right)] })),
+    blocks: blocks.length,
+  };
+
+  // Time ranges underneath the header, with their x-extent
+  const body = lines.filter((l) => l.words.length && l.y0 >= header.bottom - 3);
+  const used = new Set();
+  const shifts = [];
+  for (const line of body) {
+    for (const r of findRanges(line.text)) {                     // "07:00 am - 10:00 am"
+      const ws = wordsInSpan(line, r.index, r.index + r.length);
+      if (!ws.length) continue;
+      ws.forEach((w) => used.add(w));
+      const x0 = Math.min(...ws.map((w) => w.x0)), x1 = Math.max(...ws.map((w) => w.x1));
+      const y = (line.y0 + line.y1) / 2;
+      const block = blockFor(x0, x1, y);
+      shifts.push({ ...r, block, col: block ? colForRange(block.x0, block.x1) : colForRange(x0, x1), y, labelWords: [], conf: avgConf(...ws.map((w) => w.conf)) });
+    }
+  }
+
+  // Labels ("Coverage", "Training"): a leftover word joins the shift in its own block, else the closest one in its column
+  const heights = body.map((l) => l.y1 - l.y0).filter((h) => h > 0).sort((a, b) => a - b);
+  const H = heights.length ? heights[Math.floor(heights.length / 2)] : 20;
+  for (const line of body) {
+    for (const w of line.words) {
+      if (used.has(w) || !/[A-Za-z]{2,}/.test(w.text) || /^(am|pm)$/i.test(w.text)) continue;
+      const wy = (w.y0 + w.y1) / 2, wb = blockFor(w.x0, w.x1, wy);
+      const col = colForRange(w.x0, w.x1);
+      const pool = wb ? shifts.filter((s) => s.block === wb) : shifts.filter((s) => s.col === col);
+      let best = null, bestDy = Infinity;
+      for (const s of pool) {
+        const dy = Math.abs(s.y - wy);
+        if (dy < bestDy || (dy === bestDy && wy < s.y)) { best = s; bestDy = dy; }
+      }
+      if (best && (wb || bestDy <= 2.5 * H)) best.labelWords.push({ ...w, wy });
+    }
+  }
+
+  return shifts.map((s) => {
+    s.labelWords.sort((a, b) => a.wy - b.wy || a.x0 - b.x0);
+    const raw = s.labelWords.map((w) => w.text).join(' ');
+    const title = cleanAssignmentTitle(cleanTitle(raw)) || '';
+    return makeEvent({
+      title: title || 'Shift', rawTitle: raw || 'Shift', date: s.col.date, startMin: s.startMin, endMin: s.endMin, mode: 'grid', ctx, matchText: title, force: 'Work',   // time + shift block = Work
+      dateHow: week ? 'column' : 'column-noweek', timeHow: s.how || 'ampm', ocrConf: avgConf(s.conf, ...s.labelWords.map((w) => w.conf)),
+      matchStrength: s.block ? 96 : 90, flags: raw ? [] : ['no-label'],
+    });
+  });
+}
+
+/* ---------- LIST layout (Canvas / LMS "Upcoming") ----------
+   Thursday, November 5          <- bold date header
+   Lecture 19 (11/3)             <- assignment title (a date inside brackets is part of the title)
+   Due Nov 5                     <- small due line: this sets the deadline
+   Review the slides before ...  <- long description: ignored                                      */
+const NOISE_RE = /^(upcoming(?: assignments?)?|to ?do|show all|view all|coming up|overdue|past|no due date|assignments?|calendar)$/i;
+const POINTS_RE = /\b\d+(?:\.\d+)?\s*(?:pts?|points?)\b/gi;
+
+function insideBrackets(text, idx) {
+  let depth = 0;
+  for (let i = 0; i < idx; i++) {
+    if (text[i] === '(' || text[i] === '[') depth++;
+    else if (text[i] === ')' || text[i] === ']') depth = Math.max(0, depth - 1);
+  }
+  return depth > 0;
+}
+
+// Paragraph text: long, sentence-like, or comma-heavy
+function looksLikeDescription(text) {
+  const words = text.split(/\s+/).filter(Boolean).length;
+  if (words >= 11 || text.length > 90) return true;
+  if (/[.!?]$/.test(text) && words >= 4) return true;
+  if ((text.match(/,/g) || []).length >= 2 && words >= 7) return true;
+  return false;
+}
+const courseLike = (t) => /^[A-Z]{2,5}[\s-]?\d{2,4}[A-Za-z]?\b/.test(t) && t.split(/\s+/).length <= 6;   // "MATH 201"
+const termLike = (t) => /\b(?:fall|spring|summer|winter)\s+(?:term\s+)?\d{4}\b/i.test(t) || /\bsection\s+\d+\b/i.test(t);   // "Fall 2026", "Section 02"
+
+/* ---------- Weekdays, spans ---------- */
+const FULL_DOW = /^(?:sunday|monday|tuesday|wednesday|thursday|friday|saturday)$/i;
+const SPAN_JOIN = '(?:-|to|through|thru)';
+const nextWeekday = (dow, ref) => addDays(ref, (dow - ref.getDay() + 7) % 7);          // "Due Friday" -> the nearest upcoming Friday (today counts)
+const overlaps = (a0, a1, b0, b1) => a0 < b1 && a1 > b0;
+
+// Weekday names with no calendar date: "Due Friday", "Quiz Fri 5pm". Short forms must look like a weekday, not the word "sat".
+function findWeekdays(text, dates, spans) {
+  const out = [];
+  for (const m of text.matchAll(new RegExp(`\\b${DOW_RE}\\b\\.?`, 'gi'))) {
+    const idx = m.index, end = idx + m[0].length, word = m[1];
+    if (dates.some((d) => overlaps(idx, end, d.index, d.index + d.length))) continue;
+    if (spans.some((p) => overlaps(idx, end, p.index, p.index + p.length))) continue;
+    const before = text.slice(0, idx), after = text.slice(end);
+    const cap = word[0] === word[0].toUpperCase();
+    const prep = /\b(?:due|by|on|before|until|this|next|every)\s*$/i.test(before) || /[:(\-–]\s*$/.test(before);
+    const timeAfter = /^\s*,?\s*(?:@|at\b|\d{1,2}(?::\d{2})?\s*(?:am|pm)?\b|noon|midnight)/i.test(after);
+    const endAfter = /^\s*[)\].,;]?\s*$/.test(after);
+    if (FULL_DOW.test(word) || (cap && (prep || timeAfter || endAfter))) out.push({ index: idx, length: m[0].length, dow: dowIndex(word) });
+  }
+  return out;
+}
+
+// "Mon-Wed", "Monday through Wednesday", "Nov 3 - Nov 5", "Nov 3-5"
+function findSpans(text, dates, ctx) {
+  const out = [];
+  for (const m of text.matchAll(new RegExp(`\\b${DOW_RE}\\.?\\s*${SPAN_JOIN}\\s*${DOW_RE}\\b\\.?`, 'gi'))) {
+    out.push({ type: 'dow', index: m.index, length: m[0].length, from: dowIndex(m[1]), to: dowIndex(m[2]) });
+  }
+  for (let k = 0; k < dates.length - 1; k++) {
+    const a = dates[k], b = dates[k + 1];
+    if (!new RegExp(`^\\s*${SPAN_JOIN}\\s*$`, 'i').test(text.slice(a.index + a.length, b.index))) continue;
+    const da = resolveDate(a, ctx), db = resolveDate(b, ctx);
+    const n = da && db ? Math.round((db - da) / 86400000) : -1;
+    if (n >= 1 && n <= 13) out.push({ type: 'date', index: a.index, length: b.index + b.length - a.index, days: Array.from({ length: n + 1 }, (_, x) => addDays(da, x)) });
+  }
+  for (const m of text.matchAll(new RegExp(`${MONTH_RE}\\.?\\s+(\\d{1,2})\\s*(?:-|–|to|through)\\s*(\\d{1,2})(?:,?\\s*(\\d{4}))?(?![\\d:/])`, 'gi'))) {
+    if (out.some((p) => overlaps(m.index, m.index + m[0].length, p.index, p.index + p.length))) continue;
+    const mo = MONTHS[m[1].slice(0, 3).toLowerCase()], d1 = +m[2], d2 = +m[3];
+    const y = m[4] ? +m[4] : (ctx.weekYear ?? inferYear(mo, d1, ctx.today));
+    if (!isRealDate(y, mo, d1) || !isRealDate(y, mo, d2) || d2 <= d1 || d2 - d1 > 13) continue;
+    out.push({ type: 'date', index: m.index, length: m[0].length, days: Array.from({ length: d2 - d1 + 1 }, (_, x) => new Date(y, mo - 1, d1 + x)) });
+  }
+  return out.sort((a, b) => a.index - b.index).slice(0, 1);
+}
+
+const lineConf = (l) => {
+  const c = (l.words || []).map((w) => w.conf).filter((x) => Number.isFinite(x));
+  return c.length ? c.reduce((a, b) => a + b, 0) / c.length : null;
+};
+const avgConf = (...xs) => { const v = xs.filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+
+// Break one line into its date, time and leftover text
+function analyzeLine(raw, ctx) {
+  const text = raw.replace(POINTS_RE, ' ').replace(/\s+/g, ' ').trim();
+  const dueAt = text.search(/\bdue\b/i);
+  const dates = allDates(text).filter((d) => !insideBrackets(text, d.index));   // "(11/3)" in a title is not a date
+  const span = findSpans(text, dates, ctx)[0] || null;
+  const solo = span ? dates.filter((d) => !overlaps(d.index, d.index + d.length, span.index, span.index + span.length)) : dates;
+  const weekdays = findWeekdays(text, dates, span ? [span] : []);
+  const masked = maskSpans(maskSpans(text, dates), span ? [span] : []);
+  const time = findRanges(masked, dueAt >= 0)[0] || findSingle(masked, dueAt >= 0);
+  const stripped = maskSpans(masked, time ? [time] : [])
+    .replace(new RegExp(`\\b${DOW_RE}\\b\\.?,?`, 'gi'), ' ')
+    .replace(/\bdue\b(?:\s+(?:on|by|at))?/gi, ' ');
+  const afterDue = dueAt >= 0 ? solo.filter((d) => d.index > dueAt)[0] : null;
+  const dowAfterDue = dueAt >= 0 ? weekdays.find((w) => w.index > dueAt) : null;
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const desc = looksLikeDescription(text);
+  const rest = cleanTitle(stripped);
+  const titleRaw = maskSpans(maskSpans(text, time ? [time] : []), span ? [span] : []);
+  return {
+    text, time, words, desc, rest, dueAt, span, titleRaw,
+    title: cleanTitle(cleanAssignmentTitle(titleRaw)),                          // the line as written (brackets kept), minus any time and icon debris
+    date: solo[0] ? resolveDate(solo[0], ctx) : null,
+    dateHow: solo[0] && solo[0].year != null ? 'full' : 'inferred-year',
+    dueDate: afterDue ? resolveDate(afterDue, ctx) : null,
+    dueHow: afterDue && afterDue.year != null ? 'full' : 'inferred-year',
+    dueTime: time && dueAt >= 0 && time.index > dueAt ? time : null,
+    dow: weekdays[0] || null, dowAfterDue,
+    hasDue: dueAt >= 0,
+    isDueLine: /^\W*due\b/i.test(text) && words <= 9 && !desc,  // "Due Nov 5", "Due Friday 5pm"
+    isHeader: solo.length > 0 && !span && !rest && dueAt < 0,   // "Thursday, November 5"
+    isDowHeader: !span && !dates.length && weekdays.length === 1 && !rest && dueAt < 0 && !time,   // just "Friday"
+    noise: !text || NOISE_RE.test(text),
+  };
+}
+
+function parseList(lines, ctx) {
+  const info = lines.map((l) => ({ ...analyzeLine(l.text, ctx), conf: lineConf(l) }));
+  const events = [];
+  const used = new Set();
+  let currentDate = null;
+  let inDescription = false;                                   // after a Due line, paragraph text follows until the next header
+  let last = null;                                             // newest item: description lines underneath belong to it
+  let spanN = 0;
+
+  const refDate = () => currentDate || ctx.weekStart || ctx.today;
+  const add = (o) => { const e = makeEvent({ mode: 'list', ctx, ...o, startMin: o.time?.startMin ?? null, endMin: o.time?.endMin ?? null, timeHow: o.time?.how || 'ampm' }); events.push(e); last = e; return e; };
+  const attach = (text) => { if (!last) return; const p = last.extendedProps; p.detail = `${p.detail ? p.detail + ' ' : ''}${text}`.slice(0, 240); };
+  const prevIdx = (i) => { let k = i - 1; while (k >= 0 && info[k].noise) k--; return k; };
+  const isTitle = (k) => k >= 0 && !used.has(k) && !info[k].noise && !info[k].desc && !info[k].isHeader && !info[k].isDowHeader && !info[k].isDueLine &&
+    /[A-Za-z]/.test(info[k].text) && info[k].words <= 10 && info[k].text.length <= 80;
+  const keyed = (k) => categorize(info[k].text, 'list', ctx.categories).confident;
+  const dueAhead = (i) => { let n = 0; for (let k = i + 1; k < info.length && n < 2; k++) { if (info[k].noise) continue; if (info[k].isDueLine) return true; n++; } return false; };
+
+  // Course metadata ("MATH 201", "Fall 2026") sits between a title and its Due line; it is never the title
+  const isMeta = (k) => k >= 0 && !info[k].noise && (courseLike(info[k].text) || termLike(info[k].text)) && !keyed(k);
+
+  // Which day does this line point at, and how sure are we?
+  const when = (a, { preferDue = false } = {}) => {
+    if (preferDue && a.dueDate) return { date: a.dueDate, how: a.dueHow };
+    if (a.date) return { date: a.date, how: a.dateHow };
+    if (a.dueDate) return { date: a.dueDate, how: a.dueHow };
+    const w = a.dowAfterDue || a.dow;
+    if (w) return { date: nextWeekday(w.dow, refDate()), how: 'weekday' };
+    return null;
+  };
+
+  for (let i = 0; i < info.length; i++) {
+    const a = info[i];
+    if (a.noise || used.has(i)) continue;
+
+    if (a.isHeader) { currentDate = a.date; inDescription = false; continue; }
+    if (a.isDowHeader) { currentDate = nextWeekday(a.dow.dow, refDate()); inDescription = false; continue; }
+
+    if (a.span) {                                              // "Project Phase 1: Mon-Wed" -> one item on every day it covers
+      const title = cleanTitle(cleanAssignmentTitle(a.titleRaw));
+      if (!title || /^week\b/i.test(title) || !/[A-Za-z]{2}/.test(title)) continue;
+      const days = a.span.type === 'dow'
+        ? Array.from({ length: ((a.span.to - a.span.from + 7) % 7) + 1 }, (_, x) => addDays(nextWeekday(a.span.from, refDate()), x))
+        : a.span.days;
+      const id = `span${++spanN}`;
+      days.forEach((d) => add({ title, rawTitle: a.titleRaw, date: d, time: a.time, matchText: a.text, dateHow: 'span', conf: null, ocrConf: a.conf, flags: ['multi-day'], spanId: id, isDue: a.hasDue }));
+      inDescription = true;
+      continue;
+    }
+
+    if (a.isDueLine) {                                         // the line that sets the deadline
+      inDescription = true;
+      const w = when(a, { preferDue: true }) || (currentDate && { date: currentDate, how: 'header' });
+      if (!w) continue;
+      let t = prevIdx(i);                                      // the title is the line directly above "Due ..."
+      const meta = [];
+      for (let hop = 0; hop < 2 && isMeta(t); hop++) { used.add(t); if (courseLike(info[t].text)) meta.push(info[t].text); t = prevIdx(t); }   // ...skipping course metadata
+      const ok = isTitle(t);
+      const title = ok ? info[t].title : 'Untitled assignment';
+      if (ok) used.add(t);
+      used.add(i);
+      add({ title: ok ? title : '', rawTitle: ok ? info[t].titleRaw : '', date: w.date, time: a.time, matchText: title, isDue: true, dateHow: w.how, ocrConf: avgConf(ok ? info[t].conf : null, a.conf), meta: meta.join(' ') || null });
+      continue;
+    }
+
+    if (a.hasDue && (a.dueDate || a.dowAfterDue || (currentDate && a.dueTime)) && !a.desc) { // "Problem Set 11   Due Nov 5" or "Math 256 Quiz 2 Due Friday 5pm" on one line
+      const raw = a.text.slice(0, a.dueAt);
+      const before = cleanTitle(cleanAssignmentTitle(raw));
+      const w = when(a, { preferDue: true }) || (currentDate && a.dueTime ? { date: currentDate, how: 'header' } : null);
+      if (before && w) { inDescription = true; add({ title: before, rawTitle: raw, date: w.date, time: a.dueTime, matchText: before, isDue: true, dateHow: w.how, ocrConf: a.conf }); continue; }
+    }
+
+    if (a.desc || dueAhead(i)) { if (a.desc) attach(a.text); continue; }                 // paragraph text, or a title whose "Due" line is next
+    if (inDescription && !(a.time && a.words <= 8)) { attach(a.text); continue; }         // text under an assignment is ignored, unless it carries a clear time
+
+    const w = a.date ? { date: a.date, how: a.dateHow } : (a.dow && (a.time || keyed(i)) ? when(a) : null);
+    if (w && a.rest && isTitle(i)) { add({ title: cleanAssignmentTitle(a.rest) || a.rest, rawTitle: a.rest, date: w.date, time: a.time, matchText: a.text, isDue: a.hasDue, dateHow: w.how, ocrConf: a.conf }); continue; }   // "Soccer practice Nov 9 3pm"
+    if (currentDate && isTitle(i) && (a.time || keyed(i))) add({ title: a.title, rawTitle: a.titleRaw, date: currentDate, time: a.time, matchText: a.text, isDue: a.hasDue, dateHow: 'header', ocrConf: a.conf });
+  }
+  return events;
+}
+
+/* ---------- Entry point ---------- */
+// Items that overlap in time on the same day (the calendar stacks them side by side; the review modal lists how many)
+function markOverlaps(events) {
+  const byDay = new Map();
+  for (const e of events) {
+    if (e.extendedProps.slot !== 'time-slot' || e.extendedProps.kind !== 'event') continue;
+    const day = e.start.slice(0, 10), s = +e.start.slice(11, 13) * 60 + +e.start.slice(14, 16);
+    const en = e.end && e.end.slice(0, 10) === day ? +e.end.slice(11, 13) * 60 + +e.end.slice(14, 16) : s + 60;
+    (byDay.get(day) || byDay.set(day, []).get(day)).push({ e, s, en });
+  }
+  for (const list of byDay.values()) for (const a of list) {
+    const n = list.filter((b) => b !== a && overlaps(a.s, a.en, b.s, b.en)).length;
+    if (n) a.e.extendedProps.overlaps = n;
+  }
+}
+
+function parseLines(lines, options = {}) {
+  const ctx = { today: options.today || new Date(), weekYear: null, weekStart: null, categories: normalizeCategories(options.categories), blocks: options.blocks || [], debug: {} };
+  let mode = 'list';
+  let events = parseGrid(lines, ctx);
+  if (events && events.length) mode = 'grid';
+  else events = parseList(lines, ctx);
+
+  // Dedupe and sort
+  const seen = new Set();
+  events = events.filter((e) => { const k = `${e.title}|${e.start}|${e.end}`; return seen.has(k) ? false : (seen.add(k), true); });
+  events.sort((a, b) => a.start.localeCompare(b.start));
+  markOverlaps(events);
+  const suggestions = suggestCategories(events, ctx.categories, { minCount: options.minKeywordCount ?? 3 });
+  const confs = events.map((e) => e.extendedProps.confidence);
+  const stats = { items: events.length, avgConfidence: confs.length ? Math.round(confs.reduce((a, b) => a + b, 0) / confs.length) : 0, needsReview: events.filter((e) => e.extendedProps.needsReview).length };
+  return { mode, events, suggestions, stats, debug: ctx.debug };
+}
+
+
+/* ====================== PARSER END ====================== */
+
+/* ===== ocr-lines ===== */
+/* ---------- Tesseract output -> line objects ---------- */
+const decodeEntities = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+
+// hOCR is HTML with a bounding box on every line and word: <span class='ocrx_word' title='bbox 10 20 80 44; x_wconf 93'>Tue</span>
+function linesFromHocr(hocr) {
+  const out = [];
+  for (const seg of String(hocr).split(/<span[^>]*class=['"]ocr_line['"][^>]*>/).slice(1)) {
+    const words = [];
+    for (const m of seg.matchAll(/<span[^>]*class=['"]ocrx_word['"][^>]*title=['"]bbox (\d+) (\d+) (\d+) (\d+)(?:;\s*x_wconf (\d+))?[^'"]*['"][^>]*>([\s\S]*?)<\/span>/g)) {
+      const text = normalizeOcr(decodeEntities(m[6].replace(/<[^>]*>/g, '')));
+      if (text && (m[5] === undefined || +m[5] >= 25 || text.length > 2)) words.push({ text, x0: +m[1], y0: +m[2], x1: +m[3], y1: +m[4] });
+    }
+    const clean = dropLeadIcons(words);
+    if (clean.length) out.push(buildLine(clean));
+  }
+  return out;
+}
+
+// Reads whichever shape this Tesseract.js version returns: blocks -> paragraphs -> lines -> words, flat lines, or hOCR
+function extractLines(data) {
+  let raw = [];
+  if (Array.isArray(data.blocks)) {
+    for (const b of data.blocks) for (const p of b.paragraphs || []) for (const l of p.lines || []) raw.push(l);
+  }
+  if (!raw.length && Array.isArray(data.lines)) raw = data.lines;
+
+  let lines = raw.map((l) => {
+    const words = (l.words || [])
+      .filter((w) => w.bbox)
+      .map((w) => ({ text: normalizeOcr(w.text || ''), x0: w.bbox.x0, x1: w.bbox.x1, y0: w.bbox.y0, y1: w.bbox.y1, conf: w.confidence }))
+      .filter((w) => w.text && (w.conf === undefined || w.conf >= 25 || w.text.length > 2));    // low-confidence specks are usually icons
+    const clean = dropLeadIcons(words);
+    return clean.length ? buildLine(clean) : null;
+  }).filter(Boolean);
+
+  if (!lines.length && typeof data.hocr === 'string' && data.hocr) lines = linesFromHocr(data.hocr);
+  if (!lines.length) return linesFromText(data.text || '');          // no positions at all: list mode only
+  return lines.sort((a, b) => a.y0 - b.y0);
+}
+
+// Does the OCR text look like a weekly shift grid? (several "Tue 3" headers, or a week range)
+function looksLikeGrid(text) {
+  const heads = text.match(new RegExp(`\\b${DOW_RE}\\.?\\s*,?\\s*\\d{1,2}\\b`, 'gi')) || [];
+  return heads.length >= 2 || /\d{1,2}\/\d{1,2}\/\d{2,4}\s*-\s*\d{1,2}\/\d{1,2}\/\d{2,4}/.test(text);
+}
+
+/* ===== image ===== */
+/*IMAGE START*/
+/* ---------- Screenshot preprocessing (pure pixel code, so it can be tested without Sharp) ---------- */
+const COLOR_SAT = 0.28;            // how colourful a pixel must be to count as part of a coloured shift block
+
+// Fraction (0-255) of coloured pixels inside a (2r+1) square around each pixel, via a summed-area table
+function boxFraction(mask, w, h, r) {
+  const W = w + 1, sat = new Int32Array(W * (h + 1));
+  for (let y = 0; y < h; y++) {
+    let row = 0;
+    for (let x = 0; x < w; x++) { row += mask[y * w + x]; sat[(y + 1) * W + x + 1] = sat[y * W + x + 1] + row; }
+  }
+  const out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
+    for (let x = 0; x < w; x++) {
+      const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1);
+      const sum = sat[y1 * W + x1] - sat[y0 * W + x1] - sat[y1 * W + x0] + sat[y0 * W + x0];
+      out[y * w + x] = Math.round((sum / ((x1 - x0) * (y1 - y0))) * 255);
+    }
+  }
+  return out;
+}
+
+// Turn an RGB screenshot into dark-text-on-light-background greyscale.
+// Coloured shift blocks are located first; inside each one the colours are flipped, so white text on green or
+// orange comes out black on white. Everything outside the blocks is plain greyscale (a white page stays white).
+function rgbToInk(rgb, w, h) {
+  const n = w * h, col = new Uint8Array(n), lum = new Uint8Array(n), sat = new Uint8Array(n);
+  for (let i = 0, p = 0; i < n; i++, p += 3) {
+    const r = rgb[p], g = rgb[p + 1], b = rgb[p + 2];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), s = mx ? (mx - mn) / mx : 0;
+    lum[i] = (0.299 * r + 0.587 * g + 0.114 * b) | 0;
+    sat[i] = Math.round(s * 255);
+    col[i] = s > COLOR_SAT && mx > 70 ? 1 : 0;
+  }
+  const r = Math.max(4, Math.round(w / 220));
+  const frac = boxFraction(col, w, h, r);                                   // text inside a block leaves holes; the blur fills them
+  const region = new Uint8Array(n);
+  for (let i = 0; i < n; i++) region[i] = frac[i] > 100 ? 1 : 0;
+  const blocks = findColorBlocks(region, w, h);
+
+  const gray = new Uint8Array(lum);
+  const pad = Math.max(2, Math.round(r * 0.6));                             // stay inside the block so the page edge never turns black
+  for (const b of blocks) {
+    // The block background is the most common brightness inside it. Whatever differs from it is text, light or dark,
+    // so white-on-green and dark-on-pale-green both come out as dark ink on white.
+    const hist = new Uint32Array(256);
+    for (let y = b.y0 + pad; y < b.y1 - pad; y += 2) for (let x = b.x0 + pad; x < b.x1 - pad; x += 2) hist[lum[y * w + x]]++;
+    let bg = 0, best = -1;
+    for (let v = 0; v < 256; v++) { const c = hist[v] + (hist[v - 1] || 0) + (hist[v + 1] || 0); if (c > best) { best = c; bg = v; } }
+    for (let y = b.y0 + pad; y < b.y1 - pad; y++) {
+      for (let x = b.x0 + pad; x < b.x1 - pad; x++) {
+        const i = y * w + x;
+        gray[i] = 255 - Math.min(255, Math.abs(lum[i] - bg) * 2.6);
+      }
+    }
+  }
+  return { gray, region, blocks };
+}
+
+// Bounding boxes of the coloured blocks (on a coarse grid, so it stays fast)
+function findColorBlocks(region, w, h, step = 4) {
+  const sw = Math.ceil(w / step), sh = Math.ceil(h / step), small = new Uint8Array(sw * sh);
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) small[y * sw + x] = region[Math.min(h - 1, y * step) * w + Math.min(w - 1, x * step)];
+  const seen = new Uint8Array(sw * sh), stack = new Int32Array(sw * sh), blocks = [];
+  const minW = w * 0.03, minH = w * 0.012;
+  for (let start = 0; start < sw * sh; start++) {
+    if (!small[start] || seen[start]) continue;
+    let top = 0, x0 = sw, y0 = sh, x1 = 0, y1 = 0, area = 0;
+    stack[top++] = start; seen[start] = 1;
+    while (top) {
+      const cur = stack[--top], cx = cur % sw, cy = (cur / sw) | 0;
+      area++; x0 = Math.min(x0, cx); x1 = Math.max(x1, cx); y0 = Math.min(y0, cy); y1 = Math.max(y1, cy);
+      for (const nb of [cx > 0 ? cur - 1 : -1, cx < sw - 1 ? cur + 1 : -1, cy > 0 ? cur - sw : -1, cy < sh - 1 ? cur + sw : -1]) {
+        if (nb >= 0 && small[nb] && !seen[nb]) { seen[nb] = 1; stack[top++] = nb; }
+      }
+    }
+    const box = { x0: x0 * step, y0: y0 * step, x1: (x1 + 1) * step, y1: (y1 + 1) * step };
+    const bw = box.x1 - box.x0, bh = box.y1 - box.y0;
+    if (bw >= minW && bh >= minH && bw <= w * 0.5 && bh <= h * 0.5 && area * step * step > bw * bh * 0.4) blocks.push(box);   // skip tiny bits, banners and sidebars
+  }
+  return blocks.sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0);
+}
+
+// Blank the left strip (where Canvas draws its little icons) so OCR never sees it
+function blankLeftStrip(gray, w, h, cropX) {
+  const out = new Uint8Array(gray);
+  const cx = Math.max(0, Math.min(w, Math.round(cropX)));
+  for (let y = 0; y < h; y++) out.fill(255, y * w, y * w + cx);
+  return out;
+}
+
+// From the first OCR pass: if many lines start with an icon-like word sitting left of the real text, return where to cut
+function findIconStrip(lines, width) {
+  const iconLike = (t) => /^[^A-Za-z0-9]+$/.test(t) || (/^[A-Za-z0-9©®]$/.test(t) && !/^[AaIi]$/.test(t));
+  const cand = lines.filter((l) => l.words.length >= 2 && iconLike(l.words[0].text) && l.words[0].x1 <= width * 0.10);
+  if (cand.length < 2) return null;
+  const textStarts = cand.map((l) => l.words[1].x0).sort((a, b) => a - b);
+  const textStart = textStarts[Math.floor(textStarts.length / 2)];
+  const icons = cand.map((l) => l.words[0]).filter((w) => w.x1 <= textStart - 2);
+  if (icons.length < 2) return null;
+  return Math.min(Math.max(...icons.map((w) => w.x1)) + 3, textStart - 2);
+}
+
+/* ===== browser-pipeline ===== */
+/* ---------- In-browser reader: canvas cleanup + Tesseract.js (loaded on first use) + the shared parser ---------- */
+const TESS_SRC = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+let _tessPromise = null, _worker = null, _queue = Promise.resolve();
+
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve(window.Tesseract);
+  if (_tessPromise) return _tessPromise;
+  _tessPromise = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = TESS_SRC; s.async = true;
+    s.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error('The OCR library loaded but did not start.')));
+    s.onerror = () => { _tessPromise = null; reject(new Error('Could not download the OCR engine. Check your internet connection (it is cached after the first run).')); };
+    document.head.appendChild(s);
+  });
+  return _tessPromise;
+}
+
+async function getWorker(onStatus) {
+  if (_worker) return _worker;
+  const T = await loadTesseract();
+  onStatus && onStatus('Starting the reader (first run downloads about 10 MB)…');
+  _worker = await T.createWorker('eng');
+  await _worker.setParameters({ preserve_interword_spaces: '1' });
+  return _worker;
+}
+
+function recognize(worker, image, psm) {
+  const job = _queue.then(async () => {
+    await worker.setParameters({ tessedit_pageseg_mode: String(psm) });
+    try { return (await worker.recognize(image, {}, { text: true, blocks: true, hocr: true })).data; }
+    catch { return (await worker.recognize(image)).data; }
+  });
+  _queue = job.catch(() => {});
+  return job;
+}
+
+async function decodeImage(file) {
+  if (window.createImageBitmap) { try { return await createImageBitmap(file); } catch { /* fall through */ } }
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('That file is not an image the browser can open.')); };
+    img.src = url;
+  });
+}
+
+function grayCanvas(gray, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d'), id = ctx.createImageData(w, h);
+  for (let i = 0, p = 0; i < gray.length; i++, p += 4) { id.data[p] = id.data[p + 1] = id.data[p + 2] = gray[i]; id.data[p + 3] = 255; }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+
+// Upscale small screenshots (OCR likes ~1800px wide), flatten transparency, then run the same pixel cleanup the benchmark uses
+async function prepareImage(file) {
+  const bmp = await decodeImage(file);
+  const sw = bmp.width, sh = bmp.height;
+  const w = Math.min(3000, Math.max(1800, sw)), h = Math.round(sh * (w / sw));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(bmp, 0, 0, w, h);
+  const px = ctx.getImageData(0, 0, w, h).data, rgb = new Uint8Array(w * h * 3), lum = new Uint8Array(w * h);
+  for (let i = 0, p = 0, q = 0; i < w * h; i++, p += 4, q += 3) {
+    rgb[q] = px[p]; rgb[q + 1] = px[p + 1]; rgb[q + 2] = px[p + 2];
+    lum[i] = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) | 0;
+  }
+  const ink = rgbToInk(rgb, w, h);
+  return { clean: grayCanvas(ink.gray, w, h), raw: grayCanvas(lum, w, h), gray: ink.gray, width: w, height: h, blocks: ink.blocks, srcW: sw, srcH: sh };
+}
+
+const _quality = (r) => r.events.reduce((n, e) => n + Math.min(1, e.extendedProps.confidence / 90) ** 2, 0) + 0.01 * r.events.length;
+const _isGood = (r) => r.events.length > 0 && r.events.every((e) => !e.extendedProps.needsReview);
+
+async function readScheduleImage(file, { today = new Date(), categories, onStatus } = {}) {
+  const say = (m) => onStatus && onStatus(m);
+  say('Preparing the image…');
+  const pre = await prepareImage(file);
+  const worker = await getWorker(onStatus);
+  const opts = { today, categories, blocks: pre.blocks };
+  const cands = [];
+  const read = async (image, psm, label, msg) => {
+    say(msg || 'Reading text…');
+    const data = await recognize(worker, image, psm);
+    const result = parseLines(extractLines(data), opts);
+    const c = { result, data, psm, label }; cands.push(c); return c;
+  };
+  let cur = await read(pre.clean, 3, 'cleaned', 'Reading text…');
+  if (cur.result.mode !== 'grid' && looksLikeGrid(cur.data.text || '')) {
+    const again = await read(pre.clean, 11, 'cleaned+sparse', 'Reading the week grid…');
+    if (again.result.mode === 'grid' && again.result.events.length) cur = again;
+  }
+  if (cur.result.mode === 'list') {
+    const cropX = findIconStrip(extractLines(cur.data), pre.width);
+    if (cropX) {
+      const stripped = grayCanvas(blankLeftStrip(pre.gray, pre.width, pre.height, cropX), pre.width, pre.height);
+      const again = await read(stripped, 3, `icon-strip@${Math.round(cropX)}px`, 'Ignoring list icons…');
+      if (again.result.events.length >= cur.result.events.length) cur = again;
+    }
+  }
+  if (!_isGood(cur.result)) {
+    const a = await read(pre.raw, 3, 'untouched', 'Double-checking with an untouched copy…');
+    if (a.result.mode !== 'grid' && looksLikeGrid(a.data.text || '')) await read(pre.raw, 11, 'untouched+sparse');
+  }
+  let best = cands[0];
+  for (const c of cands) if (_quality(c.result) > _quality(best.result) + 1e-9) best = c;
+  const words = extractLines(best.data).flatMap((l) => l.words).map((w) => w.conf).filter(Number.isFinite);
+  return {
+    ...best.result, text: best.data.text || '', psm: best.psm,
+    passes: cands.map((c) => c.label + (c === best ? '*' : '')),
+    ocrConfidence: words.length ? Math.round(words.reduce((a, b) => a + b, 0) / words.length) : null, wordCount: words.length,
+    image: { width: pre.srcW, height: pre.srcH },
+  };
+}
+
+function readScheduleText(text, { today = new Date(), categories } = {}) {
+  return { ...parseLines(linesFromText(String(text)), { today, categories }), text: String(text), passes: ['text'], ocrConfidence: null, wordCount: String(text).split(/\s+/).length };
+}
+
+// Items whose text mentions a date or time but that never became an event (shown in diagnostics as "unmapped")
+function findUnmapped(text, events) {
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const toks = (s) => new Set(norm(s).split(' ').filter((t) => t.length > 2));
+  const evToks = events.map((e) => toks(`${e.title} ${e.extendedProps.rawTitle || ''} ${e.extendedProps.detail || ''} ${e.extendedProps.meta || ''}`));
+  const out = [];
+  for (const line of String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    if (!/\bdue\b|\b\d{1,2}:\d{2}\b|\b(?:am|pm)\b/i.test(line)) continue;
+    if (/^\W*due\b/i.test(line) && line.split(/\s+/).length <= 9) continue;
+    const lt = toks(line);
+    if (lt.size && !evToks.some((et) => [...lt].filter((t) => et.has(t)).length >= Math.min(2, lt.size))) out.push(line);
+  }
+  return out;
+}
+
+return { parseLines, linesFromText, readScheduleImage, readScheduleText, findUnmapped, extractLines, looksLikeGrid, strictTitle, normalizeCategories, DEFAULT_CATEGORIES, fmt12, REVIEW_THRESHOLD, TIME12_RE, getRules, loadTesseract,
+  async stop() { if (_worker) { try { await _worker.terminate(); } catch {} _worker = null; } } };
+})();
+
+/* TGPARSER END */
+</script>
 <script>
 /* ================= Categories & state ================= */
 const STORE_ITEMS = 'schedule.items.v1';
@@ -2300,6 +3712,16 @@ function itemFields(item, onRemove) {
   });
 
   drawTimes(); drawPanel();
+  if (item.conf) {
+    const low = item.conf.needsReview;
+    const bar = el('div', 'conf-bar');
+    const badge = el('span', `conf ${low ? 'conf-low' : 'conf-ok'}`, `${low ? '⚑ ' : ''}${item.conf.score}%`);
+    badge.title = low ? 'Below 90%: check this one' : 'Confident read';
+    bar.append(badge, el('span', null, low ? `Needs review${item.conf.reasons.length ? ': ' + item.conf.reasons.join('; ') : ''}` : 'Confident'));
+    if (item.rawTitle) bar.append(el('span', null, `· read as “${item.rawTitle}”`));
+    if (low) row.classList.add('needs-review');
+    row.append(bar);
+  }
   row.append(typeSeg, titleRow, timesBox, meta, creator, repLabel, panel, noteWrap);
   return row;
 }
@@ -2308,22 +3730,58 @@ function itemFields(item, onRemove) {
 function openStage(list) {
   closeImport();
   staged = list;
-  const box = $('stageList');
+  drawStage();
+  $('stageModal').classList.add('is-open');
+  $('stageList').scrollTop = 0;
+}
+function drawStage() {
+  const box = $('stageList'), top = box.scrollTop;
   box.replaceChildren();
   staged.forEach((it) => box.append(itemFields(it, () => { staged = staged.filter((x) => x !== it); updateStageCount(); })));
+  const sugs = (staged.meta && staged.meta.suggestions || []).filter((s) => !s.used);
+  const bar = $('stageSuggest'); bar.replaceChildren(); bar.hidden = !sugs.length;
+  if (sugs.length) suggestionChips(bar, sugs, (s, cat) => {
+    s.used = true;
+    staged.forEach((it) => { if (s.items.includes(it._idx)) it.category = cat.id; });
+    drawStage();
+    showToast(`Created “${cat.name}” and assigned ${s.items.length} item${s.items.length === 1 ? '' : 's'}.`);
+  });
   updateStageCount();
-  $('stageModal').classList.add('is-open');
-  box.scrollTop = 0;
+  box.scrollTop = top;
 }
 function updateStageCount() {
+  const low = staged.filter((i) => i.conf && i.conf.needsReview).length;
   $('stageCount').textContent = `${staged.length} item${staged.length === 1 ? '' : 's'} found. Check the titles, dates and categories.`;
+  const f = $('stageFlag');
+  f.hidden = !low;
+  f.textContent = low ? `⚑ ${low} item${low === 1 ? ' is' : 's are'} under 90% confidence. Please check ${low === 1 ? 'it' : 'them'} before adding.` : '';
   $('stageConfirm').disabled = staged.length === 0;
 }
-function closeStage() { $('stageModal').classList.remove('is-open'); staged = []; $('stageList').replaceChildren(); }
+function closeStage() { $('stageModal').classList.remove('is-open'); staged = []; $('stageList').replaceChildren(); $('stageSuggest').hidden = true; }
+
+/* One-click category from a keyword the parser noticed repeating ("BIO 101", "Band", "Shift") */
+function suggestionChips(box, sugs, onCreated) {
+  box.append(el('span', 'sug-lbl', 'New category?'));
+  sugs.forEach((s) => {
+    const b = el('button', 'sug-chip'); b.type = 'button';
+    b.append(`＋ Create “${s.name}”`, el('small', null, `${s.count} items`));
+    b.title = `Make a category named “${s.name}” and put the ${s.count} matching items in it`;
+    b.addEventListener('click', () => onCreated(s, categoryFromKeyword(s)));
+    box.append(b);
+  });
+}
+function categoryFromKeyword(s) {
+  let cat = cats.find((c) => c.name.toLowerCase() === s.name.toLowerCase());
+  const kw = String(s.keyword || s.name).toLowerCase();
+  if (!cat) { cat = { id: uid(), name: s.name, color: nextColor(), visible: true, keywords: [kw] }; cats.push(cat); }
+  else if (!(cat.keywords || []).includes(kw)) (cat.keywords = cat.keywords || []).push(kw);
+  categoriesChanged();
+  return cat;
+}
 
 function confirmStage() {
   const good = staged.filter((i) => i.start && !isNaN(parseLocal(i.start)));
-  good.forEach((i) => { i.title = (i.title || '').trim() || 'Untitled'; delete i.guess; tidyItem(i); items.push(i); });
+  good.forEach((i) => { i.title = (i.title || '').trim() || 'Untitled'; delete i.guess; delete i.conf; delete i.rawTitle; delete i._idx; tidyItem(i); items.push(i); });
   saveItems();
   const first = good.map((i) => parseLocal(i.start)).sort((a, b) => a - b)[0];
   closeStage();
@@ -2383,30 +3841,26 @@ function clearUpload() {
   $('parseBtn').disabled = true; setStatus('');
 }
 
-async function parseScheduleOnServer(file) {
-  const form = new FormData();
-  form.append('image', file);
-  form.append('today', new Date().toLocaleDateString('en-CA'));
-  // Send the user's categories so the server can match keywords (including custom categories)
-  form.append('categories', JSON.stringify(cats.map((c) => ({ name: c.name, color: c.color, keywords: c.keywords || [] }))));
-
-  let res;
-  try { res = await fetch('/api/parse-schedule', { method: 'POST', body: form }); }
-  catch { throw new Error('Could not reach the server. Run "npm start" and open http://localhost:3000.'); }
-  let data;
-  try { data = await res.json(); } catch { throw new Error('The server sent back something unexpected.'); }
-  if (!res.ok) throw new Error(data.error || 'Parsing failed.');
-
-  return data.map((e) => {
-    const category = resolveCatId(e.extendedProps?.category);
-    let kind = e.extendedProps?.kind || (e.allDay && !e.end ? 'assignment' : 'event');
-    if (kind === 'event' && !e.allDay && !e.end && category === 'homework') kind = 'assignment';     // "Due Nov 5 at 11:59pm" is a deadline
+// Reads the screenshot right here in the browser (no server): canvas cleanup, Tesseract.js OCR, then the shared parser.
+async function parseScheduleOnServer(file, onStatus) {
+  if (!window.TGParser) throw new Error('The screenshot reader did not load. Reload the page and try again.');
+  const today = new Date();
+  const res = await TGParser.readScheduleImage(file, {
+    today, onStatus,
+    categories: cats.map((c) => ({ name: c.name, color: c.color, keywords: c.keywords || [] })),
+  });
+  if (window.TGDev) TGDev.record(file, res, today);
+  const list = res.events.map((e, idx) => {
+    const p = e.extendedProps || {};
     return normalizeItem({
-      id: uid(), title: e.title, start: e.start, end: e.end, allDay: e.allDay, kind, category,
-      guess: e.extendedProps?.confident === false,     // true = no keyword matched, so it is only a default
-      doneDates: [], recurring: null,
+      id: uid(), title: e.title, start: e.start, end: e.end, allDay: false, kind: p.kind || 'event', category: resolveCatId(p.category),
+      guess: p.confident === false,
+      conf: { score: p.confidence, needsReview: p.needsReview, reasons: p.reasons || [], parts: p.confidenceParts || null, time12: p.time12 },
+      rawTitle: p.rawTitle || null, _idx: idx, doneDates: [], recurring: null,
     });
   });
+  list.meta = { suggestions: res.suggestions || [], stats: res.stats, mode: res.mode };
+  return list;
 }
 
 async function handleParse() {
@@ -2414,9 +3868,9 @@ async function handleParse() {
   if (!file) return setStatus('Choose a screenshot first.', true);
   const btn = $('parseBtn');
   btn.disabled = true; btn.textContent = 'Parsing…';
-  setStatus('Reading your screenshot. The first run can take a little while.');
+  setStatus('Reading your screenshot. The first run downloads the reader, so it can take a little while.');
   try {
-    const list = await parseScheduleOnServer(file);
+    const list = await parseScheduleOnServer(file, (m) => setStatus(m));
     if (!list.length) setStatus('No events found. Try a clearer or larger screenshot, or add items by hand.', true);
     else { setStatus(`Found ${list.length} items. Review them before adding.`); openStage(list); }
   } catch (err) {
@@ -2758,6 +4212,296 @@ document.addEventListener('DOMContentLoaded', () => {
   /* the sprayed outline is a heavy filter: rest it while the window is being resized */
   let rz; window.addEventListener('resize', () => { $('calFrame').classList.add('resizing'); clearTimeout(rz); rz = setTimeout(() => $('calFrame').classList.remove('resizing'), 180); });
 });
+</script>
+<script>
+/* ================= Developer Mode: Parser Testing Sandbox ================= */
+const TGDev = (() => {
+  const KEY_ON = 'timegrab.dev.v1', KEY_RUNS = 'timegrab.dev.runs.v1', MAX_RUNS = 40, THRESH = () => (window.TGParser ? TGParser.REVIEW_THRESHOLD : 90);
+  let runs = [], current = null, tab = 'parsed', busy = 0;
+  const load = () => { try { const r = JSON.parse(localStorage.getItem(KEY_RUNS) || '[]'); runs = Array.isArray(r) ? r : []; } catch { runs = []; } };
+  const save = () => {
+    for (let drop = 0; drop < 60; drop++) {                              // quota: shed thumbnails first, then the oldest runs
+      try { localStorage.setItem(KEY_RUNS, JSON.stringify(runs)); return true; } catch { /* full */ }
+      const withThumb = runs.slice().reverse().find((r) => r.thumb);
+      if (withThumb) withThumb.thumb = null; else if (runs.length > 1) runs.pop(); else break;
+    }
+    return false;
+  };
+  const enabled = () => { try { return localStorage.getItem(KEY_ON) === '1'; } catch { return false; } };
+  const fmtWhen = (t) => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const fmtDay = (iso) => new Date(iso).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+
+  /* ---- switch in the Tools sidebar ---- */
+  function paintSwitch() {
+    const on = enabled();
+    $('devSwitch').setAttribute('aria-checked', String(on));
+    $('devOpen').hidden = !on;
+  }
+  function setEnabled(on) { try { localStorage.setItem(KEY_ON, on ? '1' : '0'); } catch {} paintSwitch(); if (on) open(); else close(); }
+
+  /* ---- thumbnails ---- */
+  async function thumbOf(file) {
+    try {
+      const bmp = await createImageBitmap(file), s = Math.min(1, 520 / bmp.width), c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.55);
+    } catch { return null; }
+  }
+
+  /* ---- build a stored run from a parser result ---- */
+  function makeRun(name, res, thumb, today, ms) {
+    const items = res.events.map((e) => {
+      const p = e.extendedProps;
+      return { title: e.title, rawTitle: p.rawTitle || null, start: e.start, end: e.end, time12: p.time12, endTime12: p.endTime12, kind: p.kind, slot: p.slot, defaultTime: !!p.defaultTime,
+        category: p.category, confidence: p.confidence, needsReview: p.needsReview, parts: p.confidenceParts, reasons: p.reasons, detail: p.detail || null, overlaps: p.overlaps || 0 };
+    });
+    return { id: uid(), name, at: Date.now(), ms, today: today.toLocaleDateString('en-CA'), thumb, mode: res.mode, passes: res.passes, ocrConfidence: res.ocrConfidence, words: res.wordCount,
+      text: res.text || '', stats: res.stats, items, suggestions: (res.suggestions || []).map((s) => ({ keyword: s.keyword, name: s.name, kind: s.kind, count: s.count, items: s.items, used: false })),
+      unmapped: TGParser.findUnmapped(res.text || '', res.events) };
+  }
+
+  async function runFile(file, today) {
+    const name = file.name || 'pasted-image';
+    const t0 = performance.now();
+    const cat = cats.map((c) => ({ name: c.name, color: c.color, keywords: c.keywords || [] }));
+    let res, thumb = null;
+    if (/\.txt$/i.test(name) || file.type === 'text/plain') res = TGParser.readScheduleText(await file.text(), { today, categories: cat });
+    else {
+      thumb = await thumbOf(file);
+      res = await TGParser.readScheduleImage(file, { today, categories: cat, onStatus: (m) => say(`${name}: ${m}`) });
+    }
+    const run = makeRun(name, res, thumb, today, Math.round(performance.now() - t0));
+    run.blobUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : null;      // full-size preview this session only
+    runs.unshift(run); runs.length = Math.min(runs.length, MAX_RUNS);
+    save();
+    return run;
+  }
+
+  function say(m) { $('devBusy').textContent = m || ''; }
+  async function runFiles(files) {
+    if (!window.TGParser) { say('The parser did not load. Reload the page.'); return; }
+    const list = [...files].filter((f) => f.type.startsWith('image/') || /\.txt$/i.test(f.name) || f.type === 'text/plain');
+    if (!list.length) { say('Those files are not images.'); return; }
+    const today = $('devToday').value ? new Date(`${$('devToday').value}T00:00:00`) : new Date(); today.setHours(0, 0, 0, 0);
+    busy++; let n = 0;
+    for (const f of list) {
+      try { current = await runFile(f, today); n++; drawHist(); drawMain(); }
+      catch (err) { say(`${f.name}: ${err.message || 'could not be read'}`); await new Promise((r) => setTimeout(r, 1800)); }
+    }
+    busy--; say(n ? `Done: ${n} screenshot${n === 1 ? '' : 's'} tested.` : '');
+  }
+
+  // real imports through the Import dialog are logged here too while Developer Mode is on
+  async function record(file, res, today) {
+    if (!enabled() || !window.TGParser) return;
+    const run = makeRun(file.name || 'import', res, await thumbOf(file), today, 0);
+    runs.unshift(run); runs.length = Math.min(runs.length, MAX_RUNS); save(); current = run;
+  }
+
+  /* ---- diagnostics for a run ---- */
+  function errorsOf(r) {
+    const out = [];
+    r.items.forEach((it, i) => {
+      if (it.needsReview) out.push({ type: 'SUB90', item: i, title: it.title, confidence: it.confidence, msg: `${it.confidence}% confidence. ${it.reasons.join('; ') || 'no reason recorded'}` });
+      if (it.rawTitle) out.push({ type: 'TITLE_CLEANED', item: i, title: it.title, raw: it.rawTitle, msg: `"${it.rawTitle}" cleaned to "${it.title}"` });
+      if (it.overlaps) out.push({ type: 'OVERLAP', item: i, title: it.title, msg: `overlaps ${it.overlaps} other item(s); stacked side by side` });
+      if (it.verdict === 'wrong') out.push({ type: 'MARKED_WRONG', item: i, title: it.title, expected: it.expected || null, msg: `marked wrong by you${it.expected ? `, should be "${it.expected}"` : ''}` });
+      if (!window.TGParser.TIME12_RE.test(it.time12 || '')) out.push({ type: 'TIME_FORMAT', item: i, title: it.title, msg: `time "${it.time12}" is not 12-hour` });
+    });
+    r.unmapped.forEach((l) => out.push({ type: 'UNMAPPED', line: l, msg: `date/time text with no item: "${l}"` }));
+    if (r.ocrConfidence != null && r.ocrConfidence < 60) out.push({ type: 'LOW_OCR', msg: `the reader was only ${r.ocrConfidence}% sure of the raw text (unreadable outlier?)` });
+    if (!r.items.length) out.push({ type: 'NO_ITEMS', msg: 'nothing was extracted' });
+    return out;
+  }
+
+  /* ---- UI ---- */
+  function drawHist() {
+    const box = $('devHist'); box.replaceChildren();
+    $('devCount').textContent = runs.length ? `(${runs.length})` : '';
+    runs.forEach((r) => {
+      const b = el('button', 'dev-run'); b.type = 'button'; b.setAttribute('aria-current', String(r === current));
+      const th = r.thumb || r.blobUrl;
+      let pic; if (th) { pic = el('img'); pic.src = th; pic.alt = ''; } else { pic = el('div', 'ph'); }
+      const mid = el('div'); mid.append(el('b', null, r.name), el('span', 'sm', `${fmtWhen(r.at)} · ${r.items.length} items`));
+      const low = r.items.filter((i) => i.needsReview).length;
+      const avg = r.stats ? r.stats.avgConfidence : 0;
+      const badge = el('span', `conf ${low ? 'conf-low' : 'conf-ok'}`, r.items.length ? `${avg}%` : '–');
+      b.append(pic, mid, badge);
+      b.addEventListener('click', () => { current = r; drawHist(); drawMain(); });
+      box.append(b);
+    });
+  }
+
+  function confBadge(c, flagText) {
+    const low = c < THRESH();
+    const s = el('span', `conf ${low ? 'conf-low' : 'conf-ok'}`, `${low ? '⚑ ' : ''}${c}%`);
+    s.title = low ? `Below ${THRESH()}%: needs a quick look` : `At or above ${THRESH()}%`;
+    if (flagText) s.title = flagText;
+    return s;
+  }
+
+  function drawMain() {
+    const m = $('devMain'); m.replaceChildren();
+    if (!current) {
+      const p = el('div', 'dev-card');
+      p.append(el('b', null, 'No test run selected'), el('p', 'dev-note', 'Drop one or more schedule or syllabus screenshots on the left. Each one is read here in your browser, shown beside what the parser made of it, and saved to the history so you can build a test set over time.'));
+      m.append(p); return;
+    }
+    const r = current, thr = THRESH();
+    const low = r.items.filter((i) => i.needsReview).length, errs = errorsOf(r);
+    const stats = el('div', 'dev-stats');
+    [['Items', r.items.length], ['Avg confidence', `${r.stats?.avgConfidence ?? 0}%`], [`Below ${thr}%`, low], ['Unmapped', r.unmapped.length], ['Layout', r.mode], ['OCR', r.ocrConfidence == null ? 'text' : `${r.ocrConfidence}%`]]
+      .forEach(([k, v]) => { const s = el('span', 'dev-stat'); s.textContent = `${k}: ${v}`; if (k.startsWith('Below') && v) s.style.color = 'var(--warn)'; stats.append(s); });
+    const del = el('button', 'btn', 'Delete run'); del.type = 'button'; del.style.marginLeft = 'auto';
+    del.addEventListener('click', () => { runs = runs.filter((x) => x !== r); current = runs[0] || null; save(); drawHist(); drawMain(); });
+    stats.append(del);
+    m.append(stats);
+
+    // category suggestions
+    const sugs = r.suggestions.filter((s) => !s.used);
+    if (sugs.length) {
+      const bar = el('div', 'sug-bar'); bar.style.border = '2px solid var(--line)';
+      suggestionChips(bar, sugs, (s, cat) => {
+        s.used = true;
+        r.items.forEach((it, i) => { if (s.items.includes(i)) it.category = cat.name; });
+        save(); drawMain();
+      });
+      m.append(bar);
+    }
+
+    const cols = el('div', 'dev-cols');
+    const imgBox = el('div', 'dev-img');
+    const src = r.blobUrl || r.thumb;
+    if (src) { const im = el('img'); im.src = src; im.alt = `Screenshot ${r.name}`; imgBox.append(im); }
+    else { imgBox.append(el('p', 'dev-note', r.text ? 'Text dump (no image).' : 'Image preview not kept (storage was full).')); }
+    const right = el('div'); right.style.cssText = 'display:grid;gap:.7rem;min-width:0';
+    const tabs = el('div', 'dev-tabs'); tabs.setAttribute('role', 'tablist');
+    [['parsed', 'Parsed items'], ['diff', 'Raw OCR vs cleaned'], ['conf', 'Confidence'], ['flags', `Flags (${errs.filter((e) => e.type !== 'TITLE_CLEANED').length})`]].forEach(([k, label]) => {
+      const b = el('button', null, label); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(tab === k));
+      b.addEventListener('click', () => { tab = k; drawMain(); }); tabs.append(b);
+    });
+    right.append(tabs, tab === 'parsed' ? tabParsed(r) : tab === 'diff' ? tabDiff(r) : tab === 'conf' ? tabConf(r) : tabFlags(r, errs));
+    cols.append(imgBox, right); m.append(cols);
+  }
+
+  function tabParsed(r) {
+    if (!r.items.length) return el('p', 'dev-note', 'Nothing was extracted from this image.');
+    const t = el('table', 'dev-table');
+    const hd = el('tr'); ['Title', 'Day', 'Time', 'Where', 'Category', 'Conf.', ''].forEach((h) => hd.append(el('th', null, h))); t.append(hd);
+    r.items.forEach((it) => {
+      const tr = el('tr', it.needsReview ? 'low' : '');
+      const td = (txt, cls) => { const c = el('td', cls, txt); tr.append(c); return c; };
+      td(it.title); td(fmtDay(it.start));
+      td(it.time12 + (it.endTime12 ? ` – ${it.endTime12}` : ''), 'mono');
+      td(it.slot === 'task-stack' ? 'Task stack' + (it.defaultTime ? '' : ` (due ${it.time12})`) : 'Time slot', null);
+      td(it.category);
+      const c = el('td'); c.append(confBadge(it.confidence)); tr.append(c);
+      const mk = el('td'); const b = el('button', 'dev-mark', 'Wrong?'); b.type = 'button'; b.setAttribute('aria-pressed', String(it.verdict === 'wrong'));
+      b.title = 'Mark this extraction as wrong. It is included in the exported error log.';
+      b.addEventListener('click', () => {
+        if (it.verdict === 'wrong') { it.verdict = null; it.expected = null; }
+        else { it.verdict = 'wrong'; const e = prompt('What should the title be? (optional, helps refine the rules)', it.title); it.expected = e && e !== it.title ? e : null; }
+        save(); drawMain();
+      });
+      mk.append(b); tr.append(mk); t.append(tr);
+    });
+    return t;
+  }
+
+  function tabDiff(r) {
+    const wrap = el('div', 'dev-diff');
+    const l = el('div'); l.append(el('div', 'lbl', 'Raw OCR text'), Object.assign(el('pre', 'dev-pre'), { textContent: r.text || '(empty)' }));
+    const rr = el('div'); rr.append(el('div', 'lbl', 'Cleaned output'));
+    r.items.forEach((it) => {
+      const d = el('div', 'dev-dif');
+      if (it.rawTitle) { const del = el('del', null, it.rawTitle), ins = el('ins', null, it.title); d.append(del, ' → ', ins); }
+      else d.append(it.title);
+      d.append(el('span', 'dev-note', `  ${it.time12} · ${fmtDay(it.start)}`)); rr.append(d);
+    });
+    if (!r.items.length) rr.append(el('p', 'dev-note', 'Nothing extracted.'));
+    wrap.append(l, rr); return wrap;
+  }
+
+  function tabConf(r) {
+    const box = el('div'); box.style.cssText = 'display:grid;gap:.6rem';
+    box.append(el('p', 'dev-note', `Score = 40% text clarity + 35% date/time certainty + 25% keyword match. Items under ${THRESH()}% are flagged.`));
+    r.items.forEach((it) => {
+      const c = el('div', 'dev-card'), head = el('div'); head.style.cssText = 'display:flex;gap:.5rem;align-items:center';
+      head.append(confBadge(it.confidence), el('b', null, it.title)); c.append(head);
+      [['Text', it.parts.text], ['Date/time', it.parts.datetime], ['Keyword', it.parts.match]].forEach(([k, v]) => {
+        const row = el('div', 'dev-meter'), bar = el('i'), fill = el('b', v < THRESH() ? 'lo' : ''); fill.style.width = `${v}%`; bar.append(fill);
+        row.append(el('span', null, k), bar, el('span', null, `${v}`)); c.append(row);
+      });
+      if (it.reasons.length) c.append(el('p', 'dev-note', it.reasons.join('. ') + '.'));
+      box.append(c);
+    });
+    return box;
+  }
+
+  function tabFlags(r, errs) {
+    const list = errs.filter((e) => e.type !== 'TITLE_CLEANED');
+    const box = el('div');
+    if (!list.length) { box.append(el('p', 'dev-note', `Clean run: every item is at or above ${THRESH()}% and every date or time line became an item.`)); return box; }
+    list.forEach((e) => { const f = el('div', 'dev-flag'); f.append(el('code', null, e.type), el('span', null, e.msg)); box.append(f); });
+    return box;
+  }
+
+  /* ---- export ---- */
+  function exportLog() {
+    const all = runs.map((r) => ({
+      name: r.name, at: new Date(r.at).toISOString(), today: r.today, layout: r.mode, ocrConfidence: r.ocrConfidence, words: r.words, passes: r.passes, stats: r.stats,
+      rawOcrText: r.text, items: r.items.map((i) => ({ title: i.title, rawTitle: i.rawTitle, start: i.start, end: i.end, time12: i.time12, kind: i.kind, slot: i.slot, category: i.category, confidence: i.confidence, parts: i.parts, reasons: i.reasons, verdict: i.verdict || null, expectedTitle: i.expected || null })),
+      errors: errorsOf(r), suggestions: r.suggestions.map(({ name, kind, count }) => ({ name, kind, count })),
+    }));
+    const flat = all.flatMap((r) => r.errors.map((e) => ({ image: r.name, ...e })));
+    const items = all.flatMap((r) => r.items);
+    const out = {
+      app: 'TimeGrab parser', exportedAt: new Date().toISOString(), reviewThreshold: THRESH(), runs: all.length,
+      summary: { items: items.length, avgConfidence: items.length ? Math.round(items.reduce((a, i) => a + i.confidence, 0) / items.length) : null, belowThreshold: items.filter((i) => i.confidence < THRESH()).length, markedWrong: items.filter((i) => i.verdict === 'wrong').length, unmappedLines: flat.filter((e) => e.type === 'UNMAPPED').length },
+      errors: flat.filter((e) => e.type !== 'TITLE_CLEANED'), runsDetail: all,
+    };
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `timegrab-parser-errors-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $('devFootMsg').textContent = `Exported ${all.length} run${all.length === 1 ? '' : 's'}, ${flat.length} log entries.`;
+  }
+
+  /* ---- open / close / wiring ---- */
+  function open() {
+    if (!enabled()) return;
+    closeTools();
+    if (!$('devToday').value) $('devToday').value = new Date().toLocaleDateString('en-CA');
+    $('devModal').classList.add('is-open'); syncInert && syncInert();
+    if (!current) current = runs[0] || null;
+    drawHist(); drawMain(); setTimeout(() => $('devDrop').focus(), 30);
+  }
+  function close() { $('devModal').classList.remove('is-open'); syncInert && syncInert(); }
+
+  function init() {
+    load(); paintSwitch();
+    $('devSwitch').addEventListener('click', () => setEnabled(!enabled()));
+    $('devOpen').addEventListener('click', open);
+    $('devClose').addEventListener('click', close);
+    $('devModal').addEventListener('click', (e) => { if (e.target === $('devModal')) close(); });
+    const drop = $('devDrop');
+    drop.addEventListener('click', () => $('devFile').click());
+    drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('devFile').click(); } });
+    $('devFile').addEventListener('change', (e) => { runFiles(e.target.files); e.target.value = ''; });
+    ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+    ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+    drop.addEventListener('drop', (e) => runFiles(e.dataTransfer.files));
+    $('devMain').addEventListener('dragover', (e) => e.preventDefault());
+    $('devMain').addEventListener('drop', (e) => { e.preventDefault(); runFiles(e.dataTransfer.files); });
+    document.addEventListener('paste', (e) => { if ($('devModal').classList.contains('is-open') && e.clipboardData?.files?.length) runFiles(e.clipboardData.files); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('devModal').classList.contains('is-open')) close(); });
+    $('devExport').addEventListener('click', exportLog);
+    $('devClear').addEventListener('click', () => { if (!runs.length || confirm('Delete all saved test runs?')) { runs = []; current = null; save(); drawHist(); drawMain(); } });
+  }
+  return { init, enabled, record, open, _runs: () => runs, _runFiles: runFiles };
+})();
+
+TGDev.init();
 </script>
 </body>
 </html>
