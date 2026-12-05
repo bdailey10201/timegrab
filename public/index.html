@@ -4358,6 +4358,8 @@ const TGDev = (() => {
     stats.append(del);
     m.append(stats);
 
+    m.append(commentCard(r));
+
     // category suggestions
     const sugs = r.suggestions.filter((s) => !s.used);
     if (sugs.length) {
@@ -4383,6 +4385,30 @@ const TGDev = (() => {
     });
     right.append(tabs, tab === 'parsed' ? tabParsed(r) : tab === 'diff' ? tabDiff(r) : tab === 'conf' ? tabConf(r) : tabFlags(r, errs));
     cols.append(imgBox, right); m.append(cols);
+  }
+
+  function commentCard(r) {
+    r.comments = r.comments || [];
+    const c = el('div', 'dev-card');
+    c.append(el('b', null, `Comments: what needs fixing${r.comments.length ? ` (${r.comments.length})` : ''}`));
+    r.comments.forEach((cm) => {
+      const row = el('div', 'dev-flag');
+      row.append(el('code', null, cm.item == null ? 'WHOLE IMAGE' : (r.items[cm.item] ? r.items[cm.item].title.slice(0, 24) : 'ITEM')), el('span', null, cm.text));
+      const x = el('button', 'dev-mark', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Delete comment'); x.style.marginLeft = 'auto';
+      x.addEventListener('click', () => { r.comments = r.comments.filter((k) => k !== cm); save(); drawMain(); });
+      row.append(x); c.append(row);
+    });
+    const form = el('div'); form.style.cssText = 'display:grid;grid-template-columns:11rem 1fr auto;gap:.4rem;align-items:start';
+    const sel = el('select', 'fld'); sel.setAttribute('aria-label', 'Comment is about');
+    sel.append(new Option('Whole screenshot', ''));
+    r.items.forEach((it, i) => sel.append(new Option(it.title.slice(0, 40), String(i))));
+    const ta = el('textarea', 'fld'); ta.rows = 2; ta.placeholder = 'e.g. "Quiz 3 should be 5:00 PM, the 5 was read as a 3" or "Band should be a category"';
+    const add = el('button', 'btn btn-primary', 'Add'); add.type = 'button';
+    const go = () => { const t = ta.value.trim(); if (!t) return; r.comments.push({ id: uid(), at: Date.now(), text: t, item: sel.value === '' ? null : +sel.value }); save(); drawMain(); };
+    add.addEventListener('click', go);
+    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) go(); });
+    form.append(sel, ta, add); c.append(form, el('p', 'dev-note', 'Saved with the run and included in the exported log under "toFix". Ctrl/Cmd+Enter adds.'));
+    return c;
   }
 
   function tabParsed(r) {
@@ -4452,13 +4478,14 @@ const TGDev = (() => {
     const all = runs.map((r) => ({
       name: r.name, at: new Date(r.at).toISOString(), today: r.today, layout: r.mode, ocrConfidence: r.ocrConfidence, words: r.words, passes: r.passes, stats: r.stats,
       rawOcrText: r.text, items: r.items.map((i) => ({ title: i.title, rawTitle: i.rawTitle, start: i.start, end: i.end, time12: i.time12, kind: i.kind, slot: i.slot, category: i.category, confidence: i.confidence, parts: i.parts, reasons: i.reasons, verdict: i.verdict || null, expectedTitle: i.expected || null })),
-      errors: errorsOf(r), suggestions: r.suggestions.map(({ name, kind, count }) => ({ name, kind, count })),
+      comments: (r.comments || []).map((c) => ({ text: c.text, about: c.item == null ? 'whole screenshot' : (r.items[c.item] && r.items[c.item].title), at: new Date(c.at).toISOString() })), errors: errorsOf(r), suggestions: r.suggestions.map(({ name, kind, count }) => ({ name, kind, count })),
     }));
     const flat = all.flatMap((r) => r.errors.map((e) => ({ image: r.name, ...e })));
     const items = all.flatMap((r) => r.items);
     const out = {
       app: 'TimeGrab parser', exportedAt: new Date().toISOString(), reviewThreshold: THRESH(), runs: all.length,
-      summary: { items: items.length, avgConfidence: items.length ? Math.round(items.reduce((a, i) => a + i.confidence, 0) / items.length) : null, belowThreshold: items.filter((i) => i.confidence < THRESH()).length, markedWrong: items.filter((i) => i.verdict === 'wrong').length, unmappedLines: flat.filter((e) => e.type === 'UNMAPPED').length },
+      summary: { items: items.length, avgConfidence: items.length ? Math.round(items.reduce((a, i) => a + i.confidence, 0) / items.length) : null, belowThreshold: items.filter((i) => i.confidence < THRESH()).length, markedWrong: items.filter((i) => i.verdict === 'wrong').length, unmappedLines: flat.filter((e) => e.type === 'UNMAPPED').length, comments: all.reduce((n, r) => n + r.comments.length, 0) },
+      toFix: all.flatMap((r) => r.comments.map((c) => ({ image: r.name, ...c }))),
       errors: flat.filter((e) => e.type !== 'TITLE_CLEANED'), runsDetail: all,
     };
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' });
