@@ -1271,9 +1271,9 @@ function suggestCategories(events, categories, opts = {}) {
     const sources = [e.title, p.detail, p.meta].filter(Boolean);
     const seen = new Set();
     for (const text of sources) {
-      for (const m of text.matchAll(/\b([A-Za-z]{2,5})[\s-]?(\d{2,4}[A-Za-z]?)\b/g)) {            // course codes: BIO 101, CS-220
+      for (const m of text.matchAll(/\b([A-Za-z]{2,5})[\s-]?(\d{2,4})\d{0,3}[A-Za-z]{0,3}\b/g)) {            // course codes: BIO 101, CS-220
         const prefix = m[1].toUpperCase();
-        if (STOP.has(prefix.toLowerCase()) || /^(?:PTS|AM|PM|DUE)$/.test(prefix)) continue;
+        if (STOP.has(prefix.toLowerCase()) || /^(?:PTS|AM|PM|DUE|FA|SP|SU|WI|SS|FY|FALL|SPR)$/.test(prefix)) continue;   // term codes like FA26 are not courses
         if (m[1] !== m[1].toUpperCase() && m[1][0] !== m[1][0].toUpperCase()) continue;
         const label = `${prefix} ${m[2].toUpperCase()}`;
         if (!seen.has(label.toLowerCase())) { seen.add(label.toLowerCase()); add(label.toLowerCase(), label, 'course', idx); }
@@ -1283,7 +1283,7 @@ function suggestCategories(events, categories, opts = {}) {
     if (first && !STOP.has(first[0].toLowerCase()) && !seen.has(first[0].toLowerCase())) {
       seen.add(first[0].toLowerCase()); add(first[0].toLowerCase(), first[0][0].toUpperCase() + first[0].slice(1).toLowerCase(), 'prefix', idx);
     }
-    for (const text of sources) {
+    for (const text of [e.title, p.meta, p.detail && p.detail.length <= 40 ? p.detail : null].filter(Boolean)) {      // recurring words: titles and short sub-lines only (long paragraphs are mostly noise)
       for (const w of text.matchAll(/\b[A-Za-z][A-Za-z'-]{3,}\b/g)) {                               // any recurring word
         const k = w[0].toLowerCase();
         if (STOP.has(k) || seen.has(k)) continue;
@@ -1333,6 +1333,8 @@ function normalizeOcr(s) {
     .replace(/[|¦]/g, ' ')                           // stray table borders
     .replace(/\b([ap])\.m\.?/gi, '$1m')              // a.m. -> am
     .replace(/(\d)\s*:\s*(\d{2})/g, '$1:$2')         // "7 : 00" -> "7:00"
+    .replace(/\bDue(?=(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\d)/g, 'Due ')   // "DueDec1" -> "Due Dec1"
+    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(\d{1,2})(?:[a-z»@#®](?=\s|$)|\b)/g, '$1 $2')   // "Dec1e" -> "Dec 1"
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -1488,7 +1490,7 @@ function cleanAssignmentTitle(raw) {
    "M@th_256**Quiz!!"  -> "Math 256 Quiz"
    "Qiuz 3 (due)"       -> "Quiz 3"
    Output keeps only the title as written in the schedule: letters, numbers and ordinary punctuation. */
-const WEIRD_RE = /[^A-Za-z0-9\s\-–:&'()\/.,#+%]/g;
+const WEIRD_RE = /[^A-Za-z0-9\s\-–:&'()\/.,#+%_]/g;   // (an underscore only survives between digits: see strictTitle)
 const LEET_SYM = { '@': 'a', '$': 's', '!': 'i', '¡': 'i' };
 const LEET_DIGIT = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b' };
 
@@ -1533,7 +1535,8 @@ function strictTitle(raw) {
   let t = String(raw ?? '').replace(/\u0001/g, ' ').normalize('NFKC').replace(/[​-‍﻿]/g, '').replace(/[‘’`´]/g, "'").replace(/[“”]/g, '"');
   let weird = 0, fixed = 0;
   for (const s of rules.ocrSubs) if (t.includes(s.from)) { t = t.split(s.from).join(s.to); fixed++; }
-  t = t.replace(/[_~^\\<>{}=|*]+/g, () => { weird++; return ' '; });
+  t = t.replace(/(?<=\d)_(?=\d)/g, '\u0002');                 // "Week 14_1": an underscore between digits is part of the name
+  t = t.replace(/[_~^\\<>{}=|*]+/g, () => { weird++; return ' '; }).replace(/\u0002/g, '_');
 
   // symbols standing in for letters inside a word, and digits that make a known word ("Ma7h" -> "Math")
   t = t.split(/(\s+)/).map((tok) => {
@@ -1563,7 +1566,10 @@ function strictTitle(raw) {
   if (open > close) t = t.replace(/\((?![^(]*\))/, '');                // an unmatched bracket is OCR debris
   else if (close > open) t = t.replace(/\)(?![^)]*\()/, '');
   t = t.replace(/^[\s:;,.!?\-–/]+|[\s:;,!?\-–/]+$/g, '');               // leading/trailing punctuation
-  // checkbox/icon debris glued to the front of a title: "tC Problem Set", "cj Quiz 5", "E Problem Set"
+  // checkbox/icon debris glued to the front of a title: "tC Problem Set", "cj Quiz 5", "E Problem Set", "B HW #5", "3, HW #6"
+  t = t.replace(/^\s*(?:[a-z][A-Za-z]?|[A-Z][a-z]|[B-DF-HJ-Z]|E)\s+(?=[A-Z][a-z]{2,}|[A-Z]{2,}\b)/, (m) => (/^\s*(?:to|an|in|on|of|at|by|no|go|do|be|it|is|as|if|or|my|we|me|up|so|To|An|In|On|Of|At|By|No|Go|Do|Be|It|Is|As|If|Or|My|We|Me|Up|So)\s+$/.test(m) ? m : (weird++, '')));
+  t = t.replace(/^\s*\d{1,2}[),.:;]+\s+(?=[A-Za-z])/, () => { weird++; return ''; });
+  t = t.replace(/^\s*\d\s+(?=[A-Z][a-z]{3,})/, () => { weird++; return ''; });      // a lone digit in front of a word: the list icon read as "8"
   t = t.replace(/^\s*(?:[a-z][A-Za-z]?|[A-Z][a-z]|[B-DF-HJ-Z]|E)\s+(?=[A-Z][a-z]{2,})/, (m) => (/^\s*(?:to|an|in|on|of|at|by|no|go|do|be|it|is|as|if|or|my|we|me|up|so|To|An|In|On|Of|At|By|No|Go|Do|Be|It|Is|As|If|Or|My|We|Me|Up|So)\s+$/.test(m) ? m : (weird++, '')));
   t = t.replace(/^(?:P[MNlI1]{1,2}|A[MN])\s+(?=[A-Z][a-z]{2,})/, () => { weird++; return ''; });   // tail of a clipped "PM" that landed in the title
 
@@ -1648,11 +1654,13 @@ function scoreEvent(q) {
   const reasons = [];
   let text = q.ocrConf == null ? 97 : clamp(q.ocrConf + 8);
   if (q.ocrConf != null && q.ocrConf + 8 < 90) reasons.push(`Low OCR confidence (${Math.round(q.ocrConf)}%)`);
+  if (q.weird >= 3) text -= 10;                                  // lots of debris: the rest of the title is probably damaged too
   if (q.weird) { text -= Math.min(12, q.weird * 2); reasons.push(`Removed ${q.weird} stray symbol${q.weird === 1 ? '' : 's'} from the title`); }
   if (q.fixed) { text -= Math.min(15, q.fixed * 5); reasons.push('Repaired an OCR typo in the title'); }
   if (q.untitled) { text -= 45; reasons.push('No readable title'); }
   else if ((q.title.match(/[A-Za-z]/g) || []).length < 3) { text -= 25; reasons.push('Title is very short'); }
   if (q.descLike) { text -= 8; reasons.push('Title reads like a description'); }
+  else if ((q.title.match(/[A-Za-z]/g) || []).length <= 4 && !q.title.split(/\s+/).some((w) => getRules().vocab.has(w.toLowerCase().replace(/[^a-z]/g, '')))) { text -= 15; reasons.push('Short title that is not a familiar word'); }
   if (garbled(q.title)) { text -= 25; reasons.push('Title looks garbled by OCR'); }
 
   const dateS = DATE_SCORE[q.dateHow] ?? 90;
@@ -1664,8 +1672,8 @@ function scoreEvent(q) {
   if (timeKey === 'none-event') reasons.push('No time listed');
   const dt = 0.6 * dateS + 0.4 * timeS;
 
-  let match = q.matchStrength ?? (q.hits >= 2 ? 100 : q.hits === 1 ? 94 : 50);
-  if (match < 60) reasons.push('Category is a guess: no keyword matched');
+  let match = q.matchStrength ?? (q.hits >= 2 ? 100 : q.hits === 1 ? 94 : 72);   // no keyword: a plain title is not a reason to distrust a clean read, but the category is only a default
+  if (match < 80) reasons.push('Category is a guess: no keyword matched');
 
   const total = Math.round(clamp(0.4 * clamp(text) + 0.35 * dt + 0.25 * match));
   return { score: total, parts: { text: Math.round(clamp(text)), datetime: Math.round(dt), match: Math.round(match) }, reasons };
@@ -2011,6 +2019,7 @@ const lineConf = (l) => {
 const avgConf = (...xs) => { const v = xs.filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
 
 // Break one line into its date, time and leftover text
+const LMS_DUE_RE = /^\W*due\b.{0,40}?\b(?:assignment|checklist|quiz|discussion|exam|page|file|item|lab)\b/i;
 function analyzeLine(raw, ctx) {
   const text = raw.replace(POINTS_RE, ' ').replace(/\s+/g, ' ').trim();
   const dueAt = text.search(/\bdue\b/i);
@@ -2039,10 +2048,10 @@ function analyzeLine(raw, ctx) {
     dueTime: time && dueAt >= 0 && time.index > dueAt ? time : null,
     dow: weekdays[0] || null, dowAfterDue,
     hasDue: dueAt >= 0,
-    isDueLine: /^\W*due\b/i.test(text) && words <= 9 && !desc,  // "Due Nov 5", "Due Friday 5pm"
+    isDueLine: /^\W*due\b/i.test(text) && ((words <= 9 && !desc) || LMS_DUE_RE.test(text)),  // "Due Nov 5", "Due Friday 5pm", or Canvas's "Due Nov 5 » Assignment ® MATH 201 Calculus (Name) FA26"
     isHeader: solo.length > 0 && !span && !rest && dueAt < 0,   // "Thursday, November 5"
     isDowHeader: !span && !dates.length && weekdays.length === 1 && !rest && dueAt < 0 && !time,   // just "Friday"
-    noise: !text || NOISE_RE.test(text),
+    noise: !text || NOISE_RE.test(text) || !/[A-Za-z0-9]/.test(text),   // a line of only symbols is a checkbox or border
   };
 }
 
@@ -2107,7 +2116,7 @@ function parseList(lines, ctx) {
       const title = ok ? info[t].title : 'Untitled assignment';
       if (ok) used.add(t);
       used.add(i);
-      add({ title: ok ? title : '', rawTitle: ok ? info[t].titleRaw : '', date: w.date, time: a.time, matchText: title, isDue: true, dateHow: w.how, ocrConf: avgConf(ok ? info[t].conf : null, a.conf), meta: meta.join(' ') || null });
+      add({ title: ok ? title : '', rawTitle: ok ? info[t].titleRaw : '', date: w.date, time: a.time, matchText: title, isDue: true, dateHow: w.how, ocrConf: avgConf(ok ? info[t].conf : null, a.conf), meta: [meta.join(' '), LMS_DUE_RE.test(a.text) ? a.text.replace(/^\W*due\b.*?\b(?:assignment|checklist|quiz|discussion|exam|page|file|item|lab)\b\W*/i, '') : ''].filter(Boolean).join(' ') || null });
       continue;
     }
 
@@ -2126,6 +2135,66 @@ function parseList(lines, ctx) {
     if (currentDate && isTitle(i) && (a.time || keyed(i))) add({ title: a.title, rawTitle: a.titleRaw, date: currentDate, time: a.time, matchText: a.text, isDue: a.hasDue, dateHow: 'header', ocrConf: a.conf });
   }
   return events;
+}
+
+
+/* ---------- Table screenshots: "Title | Due At | Available From | Available Until" ---------- */
+// Tesseract reads such a page column by column, so the titles come first and the Due dates follow as their own block.
+// Pair them by vertical position when the lines have positions, otherwise by order. Only the Due column is used.
+function parseTable(lines, ctx) {
+  const find = (re, from = 0) => { for (let i = from; i < lines.length; i++) if (re.test(lines[i].text.trim())) return i; return -1; };
+  const iT = find(/^(?:title|name|assignment)$/i);
+  const iD = iT >= 0 ? find(/^due(?:\s+(?:at|date|on))?$/i, iT + 1) : -1;
+  if (iT < 0 || iD < 0) return null;
+  const SKIP = /^(?:available (?:from|until)|until|from|\d+ assignments? selected|batch edit|cancel|save|select by date range|edit assignment dates?)$/i;
+  const titles = lines.slice(iT + 1, iD).filter((l) => /[A-Za-z]{2}/.test(l.text) && !SKIP.test(l.text.trim()) && !allDates(l.text).length);
+  const dates = [];
+  for (let i = iD + 1; i < lines.length; i++) {
+    const t = lines[i].text.trim();
+    if (/^available\b/i.test(t)) break;
+    if (SKIP.test(t)) continue;
+    const ds = allDates(t);
+    if (ds.length === 1 && cleanTitle(maskSpans(t, ds).replace(/\u0001/g, ' ').replace(/\b[A-Za-z]{3}\b,?/g, ' ')) === '') {
+      const d = resolveDate(ds[0], ctx); if (d) dates.push({ date: d, line: lines[i], how: ds[0].year != null ? 'full' : 'inferred-year' });
+    } else break;
+  }
+  if (titles.length < 2 || !dates.length) return null;
+  const positioned = titles.every((l) => l.y1 > 0) && dates.every((d) => d.line.y1 > 0);
+  const events = [], taken = new Set();
+  titles.forEach((l, i) => {
+    let pick = -1;
+    if (positioned) {
+      const yc = (l.y0 + l.y1) / 2, h = Math.max(8, l.y1 - l.y0);
+      let best = Infinity;
+      dates.forEach((d, k) => { const dy = Math.abs((d.line.y0 + d.line.y1) / 2 - yc); if (!taken.has(k) && dy < best && dy <= h * 1.3) { best = dy; pick = k; } });
+    } else if (i < dates.length) pick = i;
+    if (pick < 0) return;
+    taken.add(pick);
+    const d = dates[pick], a = analyzeLine(l.text, ctx);
+    events.push(makeEvent({ title: a.title, rawTitle: a.titleRaw, date: d.date, startMin: null, endMin: null, mode: 'list', ctx, matchText: a.title, isDue: true, dateHow: d.how, ocrConf: lineConf(l), flags: ['table'] }));
+  });
+  ctx.debug.table = { titles: titles.length, dueDates: dates.length, paired: events.length };
+  if (titles.length !== dates.length) for (const e of events) { e.extendedProps.confidence = Math.min(e.extendedProps.confidence, 85); e.extendedProps.needsReview = true; e.extendedProps.reasons.push(`${titles.length} titles but ${dates.length} due dates: pairing is uncertain`); }
+  return events;
+}
+
+/* ---------- Coverage: date lines in the image that no item accounts for ---------- */
+// A date header or a "Due ..." line whose day has no item means something was skipped. Paragraph text is ignored.
+function unmatchedDates(lines, events, ctx) {
+  const days = new Set(events.map((e) => e.start.slice(5, 10)));
+  const out = [];
+  for (const l of lines) {
+    const text = l.text.trim();
+    if (!text || NOISE_RE.test(text)) continue;
+    const dueLike = /^\W*due\b/i.test(text) && (text.split(/\s+/).length <= 9 || LMS_DUE_RE.test(text));
+    const ds = allDates(text);
+    if (!ds.length || looksLikeDescription(text) && !dueLike) continue;
+    const header = !dueLike && ds.length === 1 && cleanTitle(maskSpans(text, ds).replace(/\u0001/g, ' ').replace(new RegExp(`\\b${DOW_RE}\\b\\.?,?`, 'gi'), ' ')) === '';
+    if (!dueLike && !header) continue;
+    const d = resolveDate(ds[0], ctx);
+    if (d && !days.has(`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)) out.push(text);
+  }
+  return out;
 }
 
 /* ---------- Entry point ---------- */
@@ -2149,17 +2218,29 @@ function parseLines(lines, options = {}) {
   let mode = 'list';
   let events = parseGrid(lines, ctx);
   if (events && events.length) mode = 'grid';
-  else events = parseList(lines, ctx);
+  else {
+    const tbl = parseTable(lines, ctx);
+    if (tbl && tbl.length) { events = tbl; mode = 'table'; }
+    else events = parseList(lines, ctx);
+  }
 
   // Dedupe and sort
   const seen = new Set();
   events = events.filter((e) => { const k = `${e.title}|${e.start}|${e.end}`; return seen.has(k) ? false : (seen.add(k), true); });
   events.sort((a, b) => a.start.localeCompare(b.start));
   markOverlaps(events);
+  let unmatched = [];
+  if (mode === 'list') {
+    unmatched = unmatchedDates(lines, events, ctx);
+    if (unmatched.length && events.length) {                // something in the image was skipped: nothing here can be fully trusted
+      const pen = Math.min(15, 5 * unmatched.length);
+      for (const e of events) { const p = e.extendedProps; p.confidence = Math.max(0, p.confidence - pen); p.needsReview = p.confidence < REVIEW_THRESHOLD; p.reasons.push(`${unmatched.length} date line${unmatched.length === 1 ? '' : 's'} in the image did not become an item`); }
+    }
+  }
   const suggestions = suggestCategories(events, ctx.categories, { minCount: options.minKeywordCount ?? 3 });
   const confs = events.map((e) => e.extendedProps.confidence);
   const stats = { items: events.length, avgConfidence: confs.length ? Math.round(confs.reduce((a, b) => a + b, 0) / confs.length) : 0, needsReview: events.filter((e) => e.extendedProps.needsReview).length };
-  return { mode, events, suggestions, stats, debug: ctx.debug };
+  return { mode, events, suggestions, stats, unmatched, debug: ctx.debug };
 }
 
 
@@ -2364,6 +2445,18 @@ async function decodeImage(file) {
   });
 }
 
+function invertCanvas(src) {
+  const c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+  const ctx = c.getContext('2d'); ctx.drawImage(src, 0, 0);
+  const id = ctx.getImageData(0, 0, c.width, c.height), d = id.data;
+  let lo = 255, hi = 0;
+  for (let i = 0; i < d.length; i += 4) { if (d[i] < lo) lo = d[i]; if (d[i] > hi) hi = d[i]; }
+  const span = Math.max(1, hi - lo);
+  for (let i = 0; i < d.length; i += 4) { const v = 255 - Math.round(((d[i] - lo) / span) * 255); d[i] = d[i + 1] = d[i + 2] = v; }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+
 function grayCanvas(gray, w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d'), id = ctx.createImageData(w, h);
@@ -2391,7 +2484,7 @@ async function prepareImage(file) {
 }
 
 const _quality = (r) => r.events.reduce((n, e) => n + Math.min(1, e.extendedProps.confidence / 90) ** 2, 0) + 0.01 * r.events.length;
-const _isGood = (r) => r.events.length > 0 && r.events.every((e) => !e.extendedProps.needsReview);
+const _isGood = (r) => r.events.length > 0 && r.events.every((e) => !e.extendedProps.needsReview && e.extendedProps.reasons.every((x) => /No time/i.test(x)));
 
 async function readScheduleImage(file, { today = new Date(), categories, onStatus } = {}) {
   const say = (m) => onStatus && onStatus(m);
@@ -2423,12 +2516,28 @@ async function readScheduleImage(file, { today = new Date(), categories, onStatu
     const a = await read(pre.raw, 3, 'untouched', 'Double-checking with an untouched copy…');
     if (a.result.mode !== 'grid' && looksLikeGrid(a.data.text || '')) await read(pre.raw, 11, 'untouched+sparse');
   }
+  // Week grids: blocks in dark or low-saturation colours (white text on navy, grey "open shift" tiles) can be invisible to the first
+  // pass. Read an inverted copy as well and add any shift the first reading did not have.
+  const gridBest = cands.filter((c) => c.result.mode === 'grid').sort((a, b) => _quality(b.result) - _quality(a.result))[0];
+  if (gridBest) {
+    const inv = invertCanvas(pre.raw);
+    const extra = await read(inv, 11, 'inverted+sparse', 'Looking for dark shift blocks…');
+    if (extra.result.mode === 'grid') {
+      const key = (e) => `${e.start}|${e.end || ''}`, have = new Set(gridBest.result.events.map(key));
+      const add = extra.result.events.filter((e) => !have.has(key(e)));
+      if (add.length) {
+        const merged = [...gridBest.result.events, ...add].sort((a, b) => a.start.localeCompare(b.start));
+        const m = { ...gridBest.result, events: merged, stats: { ...gridBest.result.stats, items: merged.length } };
+        cands.push({ result: m, data: gridBest.data, psm: gridBest.psm, label: `merged+${add.length}` });
+      }
+    }
+  }
   let best = cands[0];
   for (const c of cands) if (_quality(c.result) > _quality(best.result) + 1e-9) best = c;
   const words = extractLines(best.data).flatMap((l) => l.words).map((w) => w.conf).filter(Number.isFinite);
   return {
     ...best.result, text: best.data.text || '', psm: best.psm,
-    passes: cands.map((c) => c.label + (c === best ? '*' : '')),
+    passes: cands.map((c) => c.label + (c === best ? '*' : '')), unmatched: best.result.unmatched || [],
     ocrConfidence: words.length ? Math.round(words.reduce((a, b) => a + b, 0) / words.length) : null, wordCount: words.length,
     image: { width: pre.srcW, height: pre.srcH },
   };
@@ -3718,6 +3827,7 @@ function itemFields(item, onRemove) {
     const badge = el('span', `conf ${low ? 'conf-low' : 'conf-ok'}`, `${low ? '⚑ ' : ''}${item.conf.score}%`);
     badge.title = low ? 'Below 90%: check this one' : 'Confident read';
     bar.append(badge, el('span', null, low ? `Needs review${item.conf.reasons.length ? ': ' + item.conf.reasons.join('; ') : ''}` : 'Confident'));
+    if (item.conf.noTime) bar.append(el('span', null, '· No time listed: goes on that day’s task stack'));
     if (item.rawTitle) bar.append(el('span', null, `· read as “${item.rawTitle}”`));
     if (low) row.classList.add('needs-review');
     row.append(bar);
@@ -3855,7 +3965,7 @@ async function parseScheduleOnServer(file, onStatus) {
     return normalizeItem({
       id: uid(), title: e.title, start: e.start, end: e.end, allDay: false, kind: p.kind || 'event', category: resolveCatId(p.category),
       guess: p.confident === false,
-      conf: { score: p.confidence, needsReview: p.needsReview, reasons: p.reasons || [], parts: p.confidenceParts || null, time12: p.time12 },
+      conf: { score: p.confidence, needsReview: p.needsReview, reasons: p.reasons || [], parts: p.confidenceParts || null, time12: p.time12, noTime: !!p.defaultTime },
       rawTitle: p.rawTitle || null, _idx: idx, doneDates: [], recurring: null,
     });
   });
@@ -4253,12 +4363,12 @@ const TGDev = (() => {
   function makeRun(name, res, thumb, today, ms) {
     const items = res.events.map((e) => {
       const p = e.extendedProps;
-      return { title: e.title, rawTitle: p.rawTitle || null, start: e.start, end: e.end, time12: p.time12, endTime12: p.endTime12, kind: p.kind, slot: p.slot, defaultTime: !!p.defaultTime,
+      return { title: e.title, rawTitle: p.rawTitle || null, start: e.start, end: e.end, time12: p.defaultTime ? null : p.time12, endTime12: p.endTime12, kind: p.kind, slot: p.slot, defaultTime: !!p.defaultTime,
         category: p.category, confidence: p.confidence, needsReview: p.needsReview, parts: p.confidenceParts, reasons: p.reasons, detail: p.detail || null, overlaps: p.overlaps || 0 };
     });
     return { id: uid(), name, at: Date.now(), ms, today: today.toLocaleDateString('en-CA'), thumb, mode: res.mode, passes: res.passes, ocrConfidence: res.ocrConfidence, words: res.wordCount,
       text: res.text || '', stats: res.stats, items, suggestions: (res.suggestions || []).map((s) => ({ keyword: s.keyword, name: s.name, kind: s.kind, count: s.count, items: s.items, used: false })),
-      unmapped: TGParser.findUnmapped(res.text || '', res.events) };
+      unmapped: [...new Set([...(res.unmatched || []), ...TGParser.findUnmapped(res.text || '', res.events)])] };
   }
 
   async function runFile(file, today) {
@@ -4307,7 +4417,7 @@ const TGDev = (() => {
       if (it.rawTitle) out.push({ type: 'TITLE_CLEANED', item: i, title: it.title, raw: it.rawTitle, msg: `"${it.rawTitle}" cleaned to "${it.title}"` });
       if (it.overlaps) out.push({ type: 'OVERLAP', item: i, title: it.title, msg: `overlaps ${it.overlaps} other item(s); stacked side by side` });
       if (it.verdict === 'wrong') out.push({ type: 'MARKED_WRONG', item: i, title: it.title, expected: it.expected || null, msg: `marked wrong by you${it.expected ? `, should be "${it.expected}"` : ''}` });
-      if (!window.TGParser.TIME12_RE.test(it.time12 || '')) out.push({ type: 'TIME_FORMAT', item: i, title: it.title, msg: `time "${it.time12}" is not 12-hour` });
+      if (it.time12 && !window.TGParser.TIME12_RE.test(it.time12)) out.push({ type: 'TIME_FORMAT', item: i, title: it.title, msg: `time "${it.time12}" is not 12-hour` });
     });
     r.unmapped.forEach((l) => out.push({ type: 'UNMAPPED', line: l, msg: `date/time text with no item: "${l}"` }));
     if (r.ocrConfidence != null && r.ocrConfidence < 60) out.push({ type: 'LOW_OCR', msg: `the reader was only ${r.ocrConfidence}% sure of the raw text (unreadable outlier?)` });
@@ -4419,8 +4529,8 @@ const TGDev = (() => {
       const tr = el('tr', it.needsReview ? 'low' : '');
       const td = (txt, cls) => { const c = el('td', cls, txt); tr.append(c); return c; };
       td(it.title); td(fmtDay(it.start));
-      td(it.time12 + (it.endTime12 ? ` – ${it.endTime12}` : ''), 'mono');
-      td(it.slot === 'task-stack' ? 'Task stack' + (it.defaultTime ? '' : ` (due ${it.time12})`) : 'Time slot', null);
+      td(it.time12 ? it.time12 + (it.endTime12 ? ` – ${it.endTime12}` : '') : '—', 'mono');
+      td(it.slot === 'task-stack' ? (it.time12 ? `Task stack, due ${it.time12}` : 'Task stack (no time listed)') : 'Time slot', null);
       td(it.category);
       const c = el('td'); c.append(confBadge(it.confidence)); tr.append(c);
       const mk = el('td'); const b = el('button', 'dev-mark', 'Wrong?'); b.type = 'button'; b.setAttribute('aria-pressed', String(it.verdict === 'wrong'));
@@ -4443,7 +4553,7 @@ const TGDev = (() => {
       const d = el('div', 'dev-dif');
       if (it.rawTitle) { const del = el('del', null, it.rawTitle), ins = el('ins', null, it.title); d.append(del, ' → ', ins); }
       else d.append(it.title);
-      d.append(el('span', 'dev-note', `  ${it.time12} · ${fmtDay(it.start)}`)); rr.append(d);
+      d.append(el('span', 'dev-note', `  ${it.time12 || 'no time'} · ${fmtDay(it.start)}`)); rr.append(d);
     });
     if (!r.items.length) rr.append(el('p', 'dev-note', 'Nothing extracted.'));
     wrap.append(l, rr); return wrap;
